@@ -45,10 +45,10 @@ export const PHOTOS = {
   "lic": "CC BY-SA 4.0",
   "by": "Steffen Schmitz"
  },
- "brescia": {
-  "file": "Palazzo della Loggia e piazza Brescia.jpg",
-  "lic": "CC BY-SA 3.0",
-  "by": "Wolfgang Moroder"
+ "cremona": {
+  "file": "Cremona Cattedrale di Santa Maria Assunta Esterno Facciata e Torrazzo.jpg",
+  "lic": "CC BY-SA 4.0",
+  "by": "Zairon"
  },
  "bolzano": {
   "file": "Bozen Waltherplatz.jpg",
