@@ -59,7 +59,7 @@ function drawWall() {
     return `<button class="poster ${c.open ? 'open' : 'locked'} ${done ? 'done' : ''}" data-city="${c.id}" style="--c:${a.bg};--o:${a.fg}" aria-label="${esc(c.name)}, ${esc(a.en)}, ${c.open ? 'open' : 'needs a ticket'}">
       <span class="p-top"><span class="p-n">${c.roman}</span><span class="p-tags">${c.test ? `<span class="p-tag test">Prova ${esc(c.test)}</span>` : ''}<span class="p-tag">${tag}</span></span></span>
       <span class="p-photo"><img src="assets/photos/${c.id}.jpg" alt="" loading="lazy" decoding="async"></span>
-      <span class="p-city">${esc(c.name)}</span>
+      <span class="p-city" data-art="${c.art}"><span class="af">${esc(c.name)}</span></span>
       <span class="p-art it">${esc(a.it)}</span>
       <span class="p-why">${esc(c.why)}</span>
     </button>`;
@@ -88,7 +88,7 @@ function showCard(c, quiet) {
   mapCard.style.setProperty('--c', a.bg); mapCard.style.setProperty('--o', a.fg);
   mapCard.innerHTML = `<p class="mc-top"><span>Scena ${c.roman}</span><span>Livello ${c.level}${c.test ? ` · prova ${esc(c.test)}` : ''}</span></p>
     <figure class="mc-img"><img src="assets/photos/${c.id}.jpg" alt="${esc(c.name)}" decoding="async"><figcaption>Foto: ${esc(PHOTOS[c.id].by)} · ${esc(PHOTOS[c.id].lic)}</figcaption></figure>
-    <p class="mc-city">${esc(c.name)}</p><p class="mc-art it">${esc(a.it)}</p><p class="mc-why">${esc(c.why)}</p>
+    <p class="mc-city" data-art="${c.art}"><span class="af">${esc(c.name)}</span></p><p class="mc-art it">${esc(a.it)}</p><p class="mc-why">${esc(c.why)}</p>
     <button class="btn ${c.open ? 'primary' : ''}" data-mc="${c.id}">${c.open ? (done ? 'Rientra' : 'Entra ad ' + esc(c.name)) : 'Biglietto richiesto'}</button>`;
 }
 function openFromMap(c) { if (c.open) enterCity(c.id); else ticketDialog(c); }

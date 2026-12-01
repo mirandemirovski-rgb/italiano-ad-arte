@@ -36,7 +36,7 @@ export function createCity(root, L, ctx) {
     <header class="cv-head">
       <div class="cv-titles">
         <p class="cv-kicker">${esc(L.kicker)}</p>
-        <h2 id="cv-title">${esc(L.name)}</h2>
+        <h2 id="cv-title" data-art="${L.art}"><span class="af">${esc(L.name)}</span></h2>
         <p class="cv-sub"><span class="it">${esc(ARTS[L.art].it)}</span> · ${esc(L.title)}</p>
       </div>
       <div class="cv-tools">
