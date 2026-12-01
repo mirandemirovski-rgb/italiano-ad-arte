@@ -142,9 +142,10 @@ export function createCity(root, L, ctx) {
     h(`<section class="r-head"><h3>Lo scatto</h3><p class="lede">A photo from Mimì</p></section>`);
     h(`<div class="prose">${P.story.map(p => `<p>${md(p)}</p>`).join('')}</div>`);
     const box = h(`<div class="develop">
-      <figure class="print">${aostaPhoto()}<figcaption class="back">${P.page.map(l => `<p>${md(l.it)}</p>`).join('')}</figcaption></figure>
+      <figure class="print"><img class="photo" src="assets/img/lesson/aosta/darkroom.jpg" alt="The Arch of Augustus in Aosta, photographed by Mario Gabinio"><figcaption class="back">${P.page.map(l => `<p>${md(l.it)}</p>`).join('')}</figcaption></figure>
       <label class="slider"><span>Sviluppa</span><input type="range" min="0" max="100" value="0" step="1" aria-label="Develop the photo"></label>
       <p class="instr">${esc(P.instruction)}</p>
+      <p class="print-credit">Photo: Mario Gabinio (1871–1938), Arco d’Augusto · CC BY 3.0 it</p>
     </div>`);
     const input = box.querySelector('input');
     const after = h(`<div class="after" hidden>
@@ -165,28 +166,29 @@ export function createCity(root, L, ctx) {
   function piazza() {
     const P = L.piazza;
     const byId = Object.fromEntries(P.spots.map(s => [s.id, s]));
-    S.found = S.found || new Set();
+    S.found = S.found instanceof Set ? S.found : new Set(Array.isArray(S.found) ? S.found : []);   // a saved session brings it back as a list
     h(`<section class="r-head"><h3>La piazza</h3><p class="lede">Aosta at dawn, through the lens</p></section>`);
     h(`<p class="prose">${esc(P.intro)}</p>`);
     const mission = h(`<p class="mission" aria-live="polite"></p>`);
-    const fig = h(`<figure class="scene-wrap piazza">${piazzaScene()}</figure>`);
-    const card = h(`<div class="spot-card" aria-live="polite"><p class="muted">Hover over or tap anything in the square.</p></div>`);
+    const CRED = { arco: 'Vinpao, CC BY-SA 4.0', montagna: 'Mario Gabinio, CC BY 3.0 it', neve: 'Mario Gabinio, CC BY 3.0 it', sole: 'Vinpao, CC BY-SA 4.0', panetteria: 'Berenice Abbott, public domain', pane: 'Marica Massaro, CC BY-SA 4.0', caffe: 'Italy Chronicles Photos, CC BY 2.0', gatto: 'Андрей Романенко, CC BY-SA 3.0', fontana: 'Bramfab, CC BY-SA 4.0', chiesa: 'DimiTalen, CC0', cartello: 'Druelle Guillaume, CC BY 3.0', macchina: 'Nori Hui, CC BY 3.0' };
+    const fig = h(`<figure class="contact">
+      <p class="cs-edge" aria-hidden="true"><span>MIMÌ 400</span><span>AOSTA · ALBA</span><span>→ 1</span></p>
+      <div class="cs-grid">${P.spots.map((s, i) => `<button class="frame" data-spot="${s.id}" aria-label="${esc(s.it)}"><img src="assets/img/lesson/aosta/${s.id}.jpg" alt="" loading="lazy" decoding="async"><span class="fn">${i + 1}</span><span class="mark" aria-hidden="true"></span></button>`).join('')}
+        <button class="frame insc" data-insc hidden aria-label="L’iscrizione"><img src="assets/img/lesson/aosta/arco.jpg" alt=""><span class="carve">VI · XIII · XVIII · XIII</span><span class="fn">${P.spots.length + 1}</span></button></div>
+      <p class="cs-edge" aria-hidden="true"><span>Mimì · provini</span><span>${P.spots.length + 1} fotogrammi</span><span>Aosta</span></p>
+      <figcaption class="cs-credit">Photos, frame by frame: ${P.spots.map((s, i) => `${i + 1} ${esc(CRED[s.id] || '')}`).join(' · ')}. From Wikimedia Commons.</figcaption>
+    </figure>`);
+    const card = h(`<div class="spot-card" aria-live="polite"><p class="muted">Hover over or tap a frame on Mimì’s contact sheet.</p></div>`);
     const insc = h(`<aside class="note insc" hidden><p class="note-t">L’iscrizione</p><p>${esc(P.inscriptionNote)}</p></aside>`);
-    const svg = fig.querySelector('svg');
-    // sparkles at each spot
-    const sp = svg.querySelector('.sparkles');
-    svg.querySelectorAll('.spot').forEach((g, i) => {
-      const b = g.getBBox();
-      sp.insertAdjacentHTML('beforeend', `<g class="focus" style="animation-delay:${-i * .37}s" transform="translate(${(b.x + b.width / 2).toFixed(0)} ${(b.y + Math.min(b.height / 2, 40)).toFixed(0)})"><path d="M-9,-4v-5h5M4,-9h5v5M9,4v5h-5M-4,9h-5v-5"/></g>`);
-      g.setAttribute('role', 'button');
-      g.setAttribute('aria-label', byId[g.dataset.spot].it);
-    });
+    const svg = fig;   // the sheet takes the place of the old drawing
+    fig.querySelectorAll('.frame[data-spot]').forEach(g => { g.classList.add('spot'); g.dataset.spot = g.dataset.spot; });
     const drawMission = () => {
       const left = P.mission.filter(m => !S.found.has(m));
       mission.innerHTML = left.length
         ? `<b>Missione:</b> trova ${P.mission.map(m => `<span class="${S.found.has(m) ? 'got' : ''}">${esc(byId[m].it)}</span>`).join(', ')}.`
         : `<b>Missione compiuta.</b> Look closely under the arch: something is carved in the stone.`;
-      if (!left.length) { svg.querySelector('.inscription').removeAttribute('hidden'); insc.hidden = false; markDone('piazza'); S.inscription = true; }
+      fig.querySelectorAll('.frame[data-spot]').forEach(f => f.classList.toggle('found', S.found.has(f.dataset.spot) && P.mission.includes(f.dataset.spot)));
+      if (!left.length) { fig.querySelector('[data-insc]').removeAttribute('hidden'); insc.hidden = false; markDone('piazza'); S.inscription = true; }
     };
     const show = (id, hit) => {
       const s = byId[id];
@@ -209,6 +211,7 @@ export function createCity(root, L, ctx) {
       ctx.onZaino();
       show(s.id);
     });
+    fig.querySelector('[data-insc]').addEventListener('click', () => insc.scrollIntoView({ behavior: 'smooth', block: 'center' }));
     drawMission();
   }
 

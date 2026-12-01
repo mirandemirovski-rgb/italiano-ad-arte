@@ -763,3 +763,27 @@ body { overflow: hidden; }
 .panel-credit { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 46px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-2); }
 @media (max-width: 900px) { .contact-btn span { display: none; } .contact-btn { padding: 8px 10px; } }
 @media (max-width: 900px) { .contact-btn { margin-left: auto; } .ticket-btn { margin-left: 0; } }
+
+/* ---------- the darkroom print and Mimì's contact sheet ---------- */
+.print { max-width: 420px; margin-inline: auto; }
+.print .photo { aspect-ratio: 770 / 1024; object-fit: cover; filter: grayscale(1) sepia(calc(.12 + (1 - var(--dev)) * .6)) brightness(calc(.06 + var(--dev) * .98)) contrast(calc(1.25 - var(--dev) * .15)) blur(calc((1 - var(--dev)) * 4px)); }
+.print-credit { margin: 10px 0 0; font-size: 12px; color: #E8C9C5; text-align: center; }
+.develop.done .print-credit { color: var(--ink-2); }
+.contact { margin: 18px 0 10px; padding: 14px 16px 12px; border-radius: 6px; background: #1B1A18; color: #D9D2C3; box-shadow: 0 24px 50px -30px rgba(0, 0, 0, .7); }
+.cs-edge { display: flex; justify-content: space-between; margin: 0; padding: 2px 4px; font-size: 11px; letter-spacing: .12em; color: #C9A25B; }
+.cs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 10px 0; }
+.contact .frame { position: relative; display: block; padding: 0; border: 0; border-radius: 2px; background: #000; aspect-ratio: 3 / 2; overflow: visible; cursor: pointer; }
+.contact .frame img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 2px; filter: grayscale(1) contrast(1.08) brightness(.92); transition: filter .35s ease, transform .35s ease; }
+.contact .frame:hover img, .contact .frame:focus-visible img { filter: grayscale(.3) contrast(1.05); }
+.contact .frame.sel img { filter: none; }
+.contact .frame .fn { position: absolute; left: 4px; bottom: -16px; font-size: 10px; letter-spacing: .1em; color: #C9A25B; }
+/* the red grease pencil */
+.contact .frame.sel::after { content: ''; position: absolute; inset: -5px; border: 3px solid #E0362A; border-radius: 9px 4px 10px 5px; transform: rotate(-.8deg); pointer-events: none; }
+.contact .frame .mark { position: absolute; right: -6px; top: -10px; font-family: var(--serif); font-style: italic; font-size: 30px; line-height: 1; color: #E0362A; pointer-events: none; }
+.contact .frame.found .mark::before { content: '✓'; }
+.contact .frame:focus-visible { outline: 2px solid #F4F2ED; outline-offset: 4px; }
+.contact .frame.insc .carve { position: absolute; left: 8%; right: 8%; bottom: 16%; padding: 4px 2px; background: rgba(20, 18, 16, .78); font-family: 'Cinzel', var(--serif); font-size: clamp(10px, 1.1vw, 15px); letter-spacing: .08em; text-align: center; color: #EDE6D6; }
+.contact .frame.insc img { filter: grayscale(1) sepia(.3) contrast(1.15); }
+.cs-credit { margin: 14px 0 0; font-size: 11px; line-height: 1.45; color: #8F887B; }
+@media (max-width: 900px) { .cs-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 600px) { .cs-grid { grid-template-columns: repeat(2, 1fr); gap: 16px 10px; } .contact { padding: 12px 10px; } }
