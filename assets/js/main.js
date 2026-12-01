@@ -29,8 +29,8 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) save(
 /* ---------- hero ---------- */
 const ROT = ['fotografia', 'cinema', 'pittura', 'opera', 'design', 'musica', 'poesia', 'mosaico'];
 const rot = $('.rot'), word = $('.rot-word');
-const hero = $('.hero');
-function setArt(k) { const a = ARTS[k]; hero.style.setProperty('--c', a.bg); hero.style.setProperty('--o', a.fg); word.textContent = a.it; }
+const tinted = [$('.welcome'), $('.collage')];
+function setArt(k) { const a = ARTS[k]; tinted.forEach(el => { el?.style.setProperty('--c', a.bg); el?.style.setProperty('--o', a.fg); }); word.textContent = a.it; }
 setArt(ROT[0]);
 if (!reduced) {
   let i = 0;
@@ -67,7 +67,7 @@ $('.level-tabs').addEventListener('click', (e) => { const b = e.target.closest('
 $('#wall').addEventListener('click', (e) => {
   const b = e.target.closest('[data-city]'); if (!b) return;
   const c = CITIES.find(x => x.id === b.dataset.city);
-  if (c.open) enterCity(c.id); else ticketDialog(c);
+  closePanel(); if (c.open) enterCity(c.id); else ticketDialog(c);
 });
 
 /* ---------- the gallery of masterpieces ---------- */
@@ -77,7 +77,9 @@ $('#credits').innerHTML = ARTWORKS.map(w => `<li><span class="it">${esc(w.it)}</
 
 /* ---------- the illustrated map ---------- */
 const mapCard = $('.map-card');
-function showCard(c) {
+const welcome = $('.welcome');
+function showCard(c, quiet) {
+  if (!quiet && innerWidth < 900) welcome.hidden = true;
   const a = ARTS[c.art], done = session.seals.includes(c.id);
   mapCard.style.setProperty('--c', a.bg); mapCard.style.setProperty('--o', a.fg);
   mapCard.innerHTML = `<p class="mc-top"><span>Scena ${c.roman}</span><span>Livello ${c.level}${c.test ? ` · prova ${esc(c.test)}` : ''}</span></p>
@@ -87,9 +89,40 @@ function showCard(c) {
 }
 function openFromMap(c) { if (c.open) enterCity(c.id); else ticketDialog(c); }
 let map = null;
-function drawMapNow() { map = drawMap($('#imap'), { done: session.seals, onPick: showCard, onOpen: (c) => { showCard(c); openFromMap(c); } }); }
-drawMapNow(); showCard(CITIES[0]);
+function showMark(m, kind) {
+  mapCard.style.setProperty('--c', '#FFFDF8'); mapCard.style.setProperty('--o', '#141414');
+  mapCard.innerHTML = kind === 'sea'
+    ? `<p class="mc-top"><span>Il mare</span></p><p class="mc-city it sea">${esc(m[0])}</p><p class="mc-why">${esc(m[3])}</p>`
+    : `<p class="mc-top"><span>Curiosità</span></p><p class="mc-city it sea">${esc(m[4])}</p><p class="mc-why">${esc(m[5])}</p>`;
+}
+const pad = () => {
+  if (innerWidth < 900) return { left: 0, right: 0, top: 70, bottom: welcome.hidden ? 150 : 260 };
+  return { left: welcome.hidden ? 20 : welcome.getBoundingClientRect().right + 10, right: mapCard.getBoundingClientRect().width + 40, top: 80, bottom: 30 };
+};
+function drawMapNow() { map = drawMap($('#imap'), { done: session.seals, onPick: showCard, onMark: showMark, onOpen: (c) => { showCard(c); openFromMap(c); }, focusPad: pad }); }
+drawMapNow(); showCard(CITIES[0], true);
 mapCard.addEventListener('click', (e) => { const b = e.target.closest('[data-mc]'); if (b) openFromMap(CITIES.find(x => x.id === b.dataset.mc)); });
+document.querySelectorAll('[data-welcome-close]').forEach(b => b.addEventListener('click', () => { welcome.hidden = true; map.home(); }));
+document.querySelector('.zoom').addEventListener('click', (e) => { const z = e.target.closest('[data-zoom]')?.dataset.zoom; if (z === 'in') map.zoomBy(1.5); if (z === 'out') map.zoomBy(1 / 1.5); if (z === 'home') map.home(); });
+
+/* ---------- panels: the cities, the art, the passport, the method ---------- */
+let openPanel = null;
+function showPanel(id) {
+  closePanel();
+  const p = document.getElementById(id); if (!p) return;
+  lastFocus = document.activeElement; p.hidden = false; openPanel = p;
+  document.querySelectorAll('[data-panel]').forEach(b => b.setAttribute('aria-pressed', b.dataset.panel === id));
+  requestAnimationFrame(() => p.classList.add('open'));
+  p.querySelector('[data-close]').focus({ preventScroll: true });
+}
+function closePanel() {
+  if (!openPanel) return;
+  openPanel.classList.remove('open'); openPanel.hidden = true; openPanel = null;
+  document.querySelectorAll('[data-panel]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+}
+document.querySelectorAll('[data-panel]').forEach(b => b.addEventListener('click', () => (openPanel?.id === b.dataset.panel ? closePanel() : showPanel(b.dataset.panel))));
+document.querySelectorAll('.panel').forEach(p => p.addEventListener('click', (e) => { if (e.target === p || e.target.closest('[data-close]')) closePanel(); }));
+$('[data-home]').addEventListener('click', (e) => { e.preventDefault(); closePanel(); map.home(); });
 
 /* ---------- passport and backpack ---------- */
 function drawPassport() {
@@ -121,7 +154,7 @@ async function enterCity(id) {
       onClose: leaveCity,
       onZaino: () => { save(); drawPassport(); },
       onProfile: () => { save(); drawPassport(); },
-      onSeal: () => { if (!session.seals.includes(id)) session.seals.push(id); save(); drawPassport(); drawWall(); drawMapNow(); },
+      onSeal: () => { if (!session.seals.includes(id)) session.seals.push(id); save(); drawPassport(); drawWall(); },
     });
     cityId = id;
   }
@@ -135,13 +168,12 @@ function leaveCity() {
   cityRoot.classList.remove('open');
   document.body.classList.remove('in-city');
   setTimeout(() => { cityRoot.hidden = true; }, reduced ? 0 : 350);
-  drawPassport(); drawWall();
+  drawPassport(); drawWall(); drawMapNow(); showCard(CITIES.find(x => x.id === cityId) || CITIES[0], true);
   lastFocus?.focus?.({ preventScroll: true });
 }
-document.addEventListener('click', (e) => { const o = e.target.closest('[data-open]'); if (o) enterCity(o.dataset.open); });
+document.addEventListener('click', (e) => { const o = e.target.closest('[data-open]'); if (o) { closePanel(); enterCity(o.dataset.open); } });
 document.addEventListener('keydown', (e) => {
-  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.hero-poster')) { e.preventDefault(); enterCity('aosta'); }
-  if (e.key === 'Escape') { if (!modal.hidden) closeModal(); else if (!cityRoot.hidden) leaveCity(); }
+  if (e.key === 'Escape') { if (!modal.hidden) closeModal(); else if (!cityRoot.hidden) leaveCity(); else closePanel(); }
 });
 
 /* ---------- the ticket, from the home page ---------- */

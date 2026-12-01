@@ -11,90 +11,81 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=2">
+<link rel="stylesheet" href="assets/css/style.css?v=4">
 </head>
 <body>
-<a class="skip" href="#citta">Vai alle città</a>
-
 <header class="top">
-  <a class="wordmark" href="#" aria-label="Italiano ad arte, home">Italiano <span>ad arte</span></a>
+  <a class="wordmark" href="#" data-home aria-label="Italiano ad arte, torna alla mappa">Italiano <span>ad arte</span></a>
   <nav class="top-nav" aria-label="Sezioni">
-    <a href="#mappa">La mappa</a>
-    <a href="#citta">Le città</a>
-    <a href="#stanze">Come funziona</a>
-    <a href="#passaporto">Passaporto <b class="pass-count">0/50</b></a>
-    <a href="#metodo">Il metodo</a>
+    <button data-panel="p-citta">Le città</button>
+    <button data-panel="p-arte">Dentro l’arte</button>
+    <button data-panel="p-pass">Passaporto <b class="pass-count">0/50</b></button>
+    <button data-panel="p-metodo">Il metodo</button>
   </nav>
   <button class="pill ticket-btn" data-ticket>Hai un biglietto?</button>
 </header>
 
-<main>
-  <section class="hero" aria-labelledby="hero-t">
-    <div class="hero-text">
-      <p class="eyebrow">50 città · dal livello A1 al B1</p>
-      <h1 id="hero-t">Impara l’italiano <span class="line2">con <span class="rot" aria-live="off"><span class="rot-word">la fotografia</span></span></span></h1>
-      <p class="hero-lead">A real Italian course, one city at a time. Every lesson is a scene from Italian art: photography in Aosta, cinema in Turin, painting in Florence, opera in Verona.</p>
-      <div class="hero-cta">
-        <button class="btn primary" data-open="aosta">Entra ad Aosta <span class="free">gratis</span></button>
-        <a class="link-arrow" href="#citta">Guarda le 50 città</a>
-      </div>
-      <p class="hero-small">No sign-up, nothing to install. Works on your phone.</p>
-    </div>
-    <figure class="collage" aria-label="Collage: Leonardo’s Gioconda, Michelangelo’s Creation of Adam and Botticelli’s Venus">
-      <img class="cl-mona" src="assets/img/monalisa-crop.jpg" alt="" width="1100" height="1318">
-      <div class="cl-strip"><img src="assets/img/adam-hands.jpg" alt="" width="920" height="470"></div>
-      <div class="cl-venus"><img src="assets/img/venus-face.jpg" alt="" width="340" height="340"></div>
-      <button class="cl-ticket" data-open="aosta"><span>Scena I</span><b>Aosta</b><span class="it">gratis</span></button>
-      <figcaption>Leonardo, Michelangelo, Botticelli: <span class="it">l’italiano è arte</span></figcaption>
-    </figure>
-  </section>
+<main class="stage">
+  <div class="map-host" id="imap"></div>
 
-  <section class="band" aria-label="Le arti del corso">
-    <ul class="arts-strip"></ul>
-  </section>
-
-  <section class="gallery-block" aria-labelledby="gal-t">
-    <div class="gal-head"><h2 id="gal-t">Dentro <span class="it">l’arte</span></h2><p>The masterpieces you will meet on the way. Hover to see them in colour.</p></div>
-    <ul class="gallery" id="gallery"></ul>
-  </section>
-
-  <section id="mappa" class="block" aria-labelledby="mappa-t">
-    <div class="block-head">
-      <h2 id="mappa-t">L’Italia, <span class="it">città per città</span></h2>
-      <p>Fifty stops from the Alps to Sardinia. Every pin is a city and its art form. Hover or tap a city to see it; Aosta is where the course begins.</p>
-    </div>
-    <div class="map-grid">
-      <div class="map-wrap" id="imap"></div>
-      <aside class="map-card" aria-live="polite"></aside>
+  <section class="welcome" aria-labelledby="hero-t">
+    <button class="x small" data-welcome-close aria-label="Chiudi e esplora la mappa">×</button>
+    <p class="eyebrow">50 città · dal livello A1 al B1</p>
+    <h1 id="hero-t">Impara l’italiano <span class="line2">con <span class="rot"><span class="rot-word">la fotografia</span></span></span></h1>
+    <p class="hero-lead">A real Italian course, one city at a time. Every city is a scene from Italian art: photography in Aosta, cinema in Turin, painting in Florence, opera in Verona.</p>
+    <div class="hero-cta">
+      <button class="btn primary" data-open="aosta">Entra ad Aosta <span class="free">gratis</span></button>
+      <button class="link" data-welcome-close>Esplora la mappa</button>
     </div>
   </section>
 
-  <section id="citta" class="block" aria-labelledby="citta-t">
+  <aside class="map-card" aria-live="polite"></aside>
+
+  <div class="zoom" role="group" aria-label="Zoom">
+    <button class="zb" data-zoom="in" aria-label="Avvicina">+</button>
+    <button class="zb" data-zoom="out" aria-label="Allontana">−</button>
+    <button class="zb wide" data-zoom="home">Italia</button>
+  </div>
+  <p class="credit-line">Concept and Web Design by Miran Demirovski</p>
+</main>
+
+<section id="p-citta" class="panel" role="dialog" aria-modal="true" aria-label="Le città" hidden>
+  <div class="panel-sheet">
+    <button class="x" data-close aria-label="Chiudi">×</button>
+
     <div class="block-head">
       <h2 id="citta-t">Cinquanta città, <span class="it">cinquanta scene</span></h2>
       <p>Each city teaches one part of the language through one art form. The colour of a city is the colour of its art. Aosta is open now; the next cities open with your ticket.</p>
     </div>
     <div class="level-tabs" role="tablist" aria-label="Livelli"></div>
     <div class="wall" id="wall"></div>
-  </section>
+  
+  </div>
+</section>
 
-  <section id="stanze" class="block" aria-labelledby="stanze-t">
-    <div class="block-head">
-      <h2 id="stanze-t">Dentro una città: <span class="it">sette stanze</span></h2>
-      <p>Every city is a complete lesson, built like a unit of a serious coursebook. Move freely between the rooms; finish them all to earn the city’s stamp.</p>
+<section id="p-arte" class="panel" role="dialog" aria-modal="true" aria-label="Dentro l’arte" hidden>
+  <div class="panel-sheet">
+    <button class="x" data-close aria-label="Chiudi">×</button>
+    <div class="block-head"><h2>Dentro <span class="it">l’arte</span></h2><p>The masterpieces you will meet on the way. Hover to see them in colour.</p></div>
+    <div class="arte-top">    <figure class="collage" aria-label="Collage: Leonardo’s Gioconda, Michelangelo’s Creation of Adam and Botticelli’s Venus">
+      <img class="cl-mona" src="assets/img/monalisa-crop.jpg" alt="" width="1100" height="1318">
+      <div class="cl-strip"><img src="assets/img/adam-hands.jpg" alt="" width="920" height="470"></div>
+      <div class="cl-venus"><img src="assets/img/venus-face.jpg" alt="" width="340" height="340"></div>
+      <button class="cl-ticket" data-open="aosta"><span>Scena I</span><b>Aosta</b><span class="it">gratis</span></button>
+      <figcaption>Leonardo, Michelangelo, Botticelli: <span class="it">l’italiano è arte</span></figcaption>
+    </figure>
+      <ul class="arts-strip"></ul>
     </div>
-    <ol class="rooms-list">
-      <li><span class="rn">I</span><div><h3>Lo scatto</h3><p>The opening scene: a first text to read and hear, word by word.</p></div></li>
-      <li><span class="rn">II</span><div><h3>La piazza</h3><p>An illustrated square: discover words, articles and culture, and save them.</p></div></li>
-      <li><span class="rn">III</span><div><h3>I dialoghi</h3><p>Real conversations written with your own name, formal and informal.</p></div></li>
-      <li><span class="rn">IV</span><div><h3>Saluti e gesti</h3><p>What Italians say, when, and to whom.</p></div></li>
-      <li><span class="rn">V</span><div><h3>Grammatica</h3><p>Clear tables and a drill with a correction for every mistake.</p></div></li>
-      <li><span class="rn">VI</span><div><h3>Suoni e numeri</h3><p>Pronunciation, spelling, numbers, and a word hidden in the city.</p></div></li>
-      <li><span class="rn">VII</span><div><h3>La prova</h3><p>Fifteen questions, corrections at the end, and the city’s stamp.</p></div></li>
-    </ol>
-  </section>
+    <ul class="gallery" id="gallery"></ul>
+    <details class="credits" open><summary>Crediti delle immagini · image credits</summary><ul id="credits"></ul>
+      <p>Images from Wikimedia Commons. Paintings are in the public domain; on this site they are cropped and shown in black and white or in colour. All illustrations and maps are original.</p></details>
+  </div>
+</section>
 
-  <section id="passaporto" class="block passport-block" aria-labelledby="pass-t">
+<section id="p-pass" class="panel" role="dialog" aria-modal="true" aria-label="Il tuo passaporto" hidden>
+  <div class="panel-sheet">
+    <button class="x" data-close aria-label="Chiudi">×</button>
+
     <div class="block-head">
       <h2 id="pass-t">Il tuo passaporto</h2>
       <p>Every finished city leaves a stamp. Your progress stays on this device, and you can download your notebook at the end of each city.</p>
@@ -112,9 +103,28 @@
       <p class="zaino-empty">The words you save in the cities appear here.</p>
       <ul class="zaino-list"></ul>
     </div>
-  </section>
+  
+    <div class="block-head">
+      <h2 id="stanze-t">Dentro una città: <span class="it">sette stanze</span></h2>
+      <p>Every city is a complete lesson, built like a unit of a serious coursebook. Move freely between the rooms; finish them all to earn the city’s stamp.</p>
+    </div>
+    <ol class="rooms-list">
+      <li><span class="rn">I</span><div><h3>Lo scatto</h3><p>The opening scene: a first text to read and hear, word by word.</p></div></li>
+      <li><span class="rn">II</span><div><h3>La piazza</h3><p>An illustrated square: discover words, articles and culture, and save them.</p></div></li>
+      <li><span class="rn">III</span><div><h3>I dialoghi</h3><p>Real conversations written with your own name, formal and informal.</p></div></li>
+      <li><span class="rn">IV</span><div><h3>Saluti e gesti</h3><p>What Italians say, when, and to whom.</p></div></li>
+      <li><span class="rn">V</span><div><h3>Grammatica</h3><p>Clear tables and a drill with a correction for every mistake.</p></div></li>
+      <li><span class="rn">VI</span><div><h3>Suoni e numeri</h3><p>Pronunciation, spelling, numbers, and a word hidden in the city.</p></div></li>
+      <li><span class="rn">VII</span><div><h3>La prova</h3><p>Fifteen questions, corrections at the end, and the city’s stamp.</p></div></li>
+    </ol>
+  
+  </div>
+</section>
 
-  <section id="metodo" class="block" aria-labelledby="metodo-t">
+<section id="p-metodo" class="panel" role="dialog" aria-modal="true" aria-label="Il metodo" hidden>
+  <div class="panel-sheet">
+    <button class="x" data-close aria-label="Chiudi">×</button>
+
     <div class="block-head">
       <h2 id="metodo-t">Il metodo</h2>
       <p>Art is the setting. The course underneath is serious.</p>
@@ -125,19 +135,13 @@
       <div><h3>Le fonti</h3><p>The CEFR descriptors of the Council of Europe; the reference syllabi of the Italian certificates CILS (Università per Stranieri di Siena), CELI (Università per Stranieri di Perugia), PLIDA (Società Dante Alighieri) and CERT.IT (Università Roma Tre); the progression of coursebooks such as <i>Nuovo Espresso</i> and <i>Nuovissimo Progetto italiano</i>.</p></div>
     </div>
     <p class="fine">All texts, dialogues, illustrations and exercises are original. Italiano ad arte is an independent project, not affiliated with or endorsed by the institutions and publishers named above.</p>
-  </section>
-</main>
-
-<footer class="foot">
-  <p class="foot-mark">Italiano <span>ad arte</span></p>
-  <p class="credit">Concept and Web Design by Miran Demirovski</p>
-  <details class="credits"><summary>Crediti delle immagini · image credits</summary><ul id="credits"></ul>
-  <p>Images from Wikimedia Commons. Paintings are in the public domain; on this site they are cropped and shown in black and white or in colour. All illustrations are original.</p></details>
-</footer>
+  
+  </div>
+</section>
 
 <div id="city" class="city-root" hidden></div>
 <div class="home-modal" hidden></div>
 
-<script type="module" src="assets/js/main.js?v=2"></script>
+<script type="module" src="assets/js/main.js?v=4"></script>
 </body>
 </html>
