@@ -151,9 +151,9 @@ export function drawMap(host, { done = [], onPick, onOpen, onMark, onHide, onHov
     const fx = (cx - r.left) / r.width, fy = (cy - r.top) / r.height;
     animateTo(clamp({ x: wx - fx * nw, y: wy - fy * (nw / a), w: nw, h: nw / a }), dur);
   }
-  svg.addEventListener('wheel', (e) => { e.preventDefault(); cancelAnimationFrame(anim); zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0016))); }, { passive: false });
+  svg.addEventListener('wheel', (e) => { e.preventDefault(); moved = true; cancelAnimationFrame(anim); zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0016))); }, { passive: false });
   const ptrs = new Map();
-  let dragged = false, last = null, down = null, startDist = 0, startW = 0, ptr = 'mouse', vel = [0, 0], lastT = 0, lastTap = 0;
+  let moved = false, dragged = false, last = null, down = null, startDist = 0, startW = 0, ptr = 'mouse', vel = [0, 0], lastT = 0, lastTap = 0;
   svg.addEventListener('pointerdown', (e) => {
     ptr = e.pointerType; ptrs.set(e.pointerId, [e.clientX, e.clientY]); cancelAnimationFrame(anim);
     dragged = false; down = last = [e.clientX, e.clientY];
@@ -169,7 +169,7 @@ export function drawMap(host, { done = [], onPick, onOpen, onMark, onHide, onHov
     view.x -= dx / r.width * view.w; view.y -= dy / r.height * view.h;
     vel = [dx / Math.max(8, now - lastT), dy / Math.max(8, now - lastT)]; lastT = now;
     clamp(view); apply(); last = [e.clientX, e.clientY];
-    if (!dragged) { dragged = true; svg.classList.add('dragging'); onHide?.(); }
+    if (!dragged) { dragged = true; moved = true; svg.classList.add('dragging'); onHide?.(); }
   });
   const up = (e) => {
     ptrs.delete(e.pointerId); svg.classList.remove('dragging');
@@ -195,7 +195,7 @@ export function drawMap(host, { done = [], onPick, onOpen, onMark, onHide, onHov
   svg.addEventListener('dblclick', (e) => { if (!target(e.target)) { e.preventDefault(); zoomAnim(e.clientX, e.clientY, 1.8); } });
   svg.addEventListener('pointerup', up);
   svg.addEventListener('pointercancel', up);
-  addEventListener('resize', () => { clamp(view); apply(); });
+  addEventListener('resize', () => { if (moved) { clamp(view); apply(); } });
 
   /* ---------- hover, tap and keyboard ---------- */
   let sel = null;
@@ -230,7 +230,8 @@ export function drawMap(host, { done = [], onPick, onOpen, onMark, onHide, onHov
   Object.assign(view, clamp(fitItaly())); apply();
   if (intro && !reduced) requestAnimationFrame(() => svg.classList.add('go')); else svg.classList.add('go', 'still');
   return {
-    home: () => animateTo(clamp(fitItaly())),
+    home: () => { moved = false; animateTo(clamp(fitItaly())); },
+    refitIfStill: () => { if (!moved) { Object.assign(view, clamp(fitItaly())); apply(); } },
     zoomBy: (f) => { const r = box(); zoomAnim(r.left + r.width / 2, r.top + r.height / 2, f); },
     focus: (id) => { const c = CITIES.find(x => x.id === id); if (!c) return; const [x, y] = P(c.lon, c.lat); const a = aspect(), w = 460; animateTo(clamp({ x: x - w / 2, y: y - w / a / 2, w, h: w / a })); show(svg.querySelector(`.pin[data-city="${id}"]`)); },
     refit: () => { Object.assign(view, clamp(fitItaly())); apply(); },

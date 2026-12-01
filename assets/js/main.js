@@ -79,7 +79,7 @@ $('#credits').innerHTML = ARTWORKS.map(w => `<li><span class="it">${esc(w.it)}</
 const mapCard = $('.map-card');
 const welcome = $('.welcome');
 function showCard(c, quiet) {
-  if (!quiet && innerWidth < 900) welcome.hidden = true;
+  if (!quiet) { mapCard.hidden = false; if (innerWidth < 900) welcome.hidden = true; }
   const a = ARTS[c.art], done = session.seals.includes(c.id);
   mapCard.style.setProperty('--c', a.bg); mapCard.style.setProperty('--o', a.fg);
   mapCard.innerHTML = `<p class="mc-top"><span>Scena ${c.roman}</span><span>Livello ${c.level}${c.test ? ` · prova ${esc(c.test)}` : ''}</span></p>
@@ -90,14 +90,18 @@ function showCard(c, quiet) {
 function openFromMap(c) { if (c.open) enterCity(c.id); else ticketDialog(c); }
 let map = null;
 function showMark(m, kind) {
+  mapCard.hidden = false; if (innerWidth < 900) welcome.hidden = true;
   mapCard.style.setProperty('--c', '#FFFDF8'); mapCard.style.setProperty('--o', '#141414');
   mapCard.innerHTML = kind === 'sea'
     ? `<p class="mc-top"><span>Il mare</span></p><p class="mc-city it sea">${esc(m[0])}</p><p class="mc-why">${esc(m[3])}</p>`
     : `<p class="mc-top"><span>Curiosità</span></p><svg class="mc-draw" viewBox="-45 -62 90 66" aria-hidden="true">${LM[m[0]]}</svg><p class="mc-city it sea">${esc(m[4])}</p><p class="mc-why">${esc(m[5])}</p>`;
 }
+// the free part of the screen, measured from the real cards, so Italy is never covered
 const pad = () => {
-  if (innerWidth < 900) return { left: 0, right: 0, top: 70, bottom: welcome.hidden ? 150 : 260 };
-  return { left: welcome.hidden ? 20 : welcome.getBoundingClientRect().right + 10, right: mapCard.getBoundingClientRect().width + 40, top: 80, bottom: 30 };
+  const top = $('.top').getBoundingClientRect().bottom + 14, w = welcome.hidden ? null : welcome.getBoundingClientRect();
+  if (innerWidth < 900) return { left: 8, right: 58, top, bottom: w ? innerHeight - w.top + 10 : 24 };
+  const c = mapCard.hidden ? null : mapCard.getBoundingClientRect();
+  return { left: w ? w.right + 16 : 24, right: c ? innerWidth - c.left + 16 : 80, top, bottom: 30 };
 };
 /* the little label that follows the pointer over cities and landmarks */
 const tip = $('.tip');
@@ -117,6 +121,7 @@ function drawMapNow() {
 drawMapNow(); showCard(CITIES[0], true);
 mapCard.addEventListener('click', (e) => { const b = e.target.closest('[data-mc]'); if (b) openFromMap(CITIES.find(x => x.id === b.dataset.mc)); });
 document.querySelectorAll('[data-welcome-close]').forEach(b => b.addEventListener('click', () => { welcome.hidden = true; map.home(); }));
+addEventListener('resize', () => map.refitIfStill());
 document.querySelector('.zoom').addEventListener('click', (e) => { const z = e.target.closest('[data-zoom]')?.dataset.zoom; if (z === 'in') map.zoomBy(1.5); if (z === 'out') map.zoomBy(1 / 1.5); if (z === 'home') map.home(); });
 
 /* ---------- panels: the cities, the art, the passport, the method ---------- */
