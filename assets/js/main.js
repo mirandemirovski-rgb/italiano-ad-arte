@@ -6,6 +6,8 @@ import { AOSTA } from './lessons/aosta.js';
 import { aostaPhoto, stampSVG } from './art.js';
 import { drawMap, LM } from './homemap.js';
 import { ARTWORKS, byCity } from './artworks.js';
+import { PHOTOS, photoPage } from './photos.js';
+import { cartolinaHTML, wireCartoline, downloadCartolina } from './cartoline.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -56,6 +58,7 @@ function drawWall() {
     const tag = c.open ? (done ? 'Timbrata' : 'Aperta') : 'Biglietto';
     return `<button class="poster ${c.open ? 'open' : 'locked'} ${done ? 'done' : ''}" data-city="${c.id}" style="--c:${a.bg};--o:${a.fg}" aria-label="${esc(c.name)}, ${esc(a.en)}, ${c.open ? 'open' : 'needs a ticket'}">
       <span class="p-top"><span class="p-n">${c.roman}</span><span class="p-tags">${c.test ? `<span class="p-tag test">Prova ${esc(c.test)}</span>` : ''}<span class="p-tag">${tag}</span></span></span>
+      <span class="p-photo"><img src="assets/photos/${c.id}.jpg" alt="" loading="lazy" decoding="async"></span>
       <span class="p-city">${esc(c.name)}</span>
       <span class="p-art it">${esc(a.it)}</span>
       <span class="p-why">${esc(c.why)}</span>
@@ -74,6 +77,7 @@ $('#wall').addEventListener('click', (e) => {
 $('#gallery').innerHTML = ARTWORKS.map(w => { const a = ARTS[w.art]; return `<li style="--c:${a.bg};--o:${a.fg}"><figure><div class="g-img"><img src="assets/img/${w.id}.jpg" alt="${esc(w.it)}, ${esc(w.who)}" loading="lazy"></div>
   <figcaption><span class="g-t it">${esc(w.it)}</span><span class="g-w">${esc(w.who)}</span><span class="g-p">${esc(w.where)}</span></figcaption></figure></li>`; }).join('');
 $('#credits').innerHTML = ARTWORKS.map(w => `<li><span class="it">${esc(w.it)}</span>, ${esc(w.who)}. ${esc(w.lic)}. <a href="${w.page}" target="_blank" rel="noopener">Source</a></li>`).join('');
+$('#photo-credits').innerHTML = CITIES.map(c => { const p = PHOTOS[c.id]; return `<li><b>${esc(c.name)}</b>: photo by ${esc(p.by)}, ${esc(p.lic)}, cropped. <a href="${photoPage(p)}" target="_blank" rel="noopener">Source</a></li>`; }).join('');
 
 /* ---------- the illustrated map ---------- */
 const mapCard = $('.map-card');
@@ -83,7 +87,7 @@ function showCard(c, quiet) {
   const a = ARTS[c.art], done = session.seals.includes(c.id);
   mapCard.style.setProperty('--c', a.bg); mapCard.style.setProperty('--o', a.fg);
   mapCard.innerHTML = `<p class="mc-top"><span>Scena ${c.roman}</span><span>Livello ${c.level}${c.test ? ` · prova ${esc(c.test)}` : ''}</span></p>
-    ${c.id === 'aosta' ? `<div class="mc-img">${aostaPhoto().replace('<svg class="photo"', '<svg class="photo" preserveAspectRatio="xMidYMid slice"')}</div>` : byCity[c.id] ? `<figure class="mc-img"><img src="assets/img/${byCity[c.id].id}.jpg" alt="${esc(byCity[c.id].it)}, ${esc(byCity[c.id].who)}" loading="lazy"><figcaption><span class="it">${esc(byCity[c.id].it)}</span> · ${esc(byCity[c.id].who)}</figcaption></figure>` : ''}
+    <figure class="mc-img"><img src="assets/photos/${c.id}.jpg" alt="${esc(c.name)}" decoding="async"><figcaption>Foto: ${esc(PHOTOS[c.id].by)} · ${esc(PHOTOS[c.id].lic)}</figcaption></figure>
     <p class="mc-city">${esc(c.name)}</p><p class="mc-art it">${esc(a.it)}</p><p class="mc-why">${esc(c.why)}</p>
     <button class="btn ${c.open ? 'primary' : ''}" data-mc="${c.id}">${c.open ? (done ? 'Rientra' : 'Entra ad ' + esc(c.name)) : 'Biglietto richiesto'}</button>`;
 }
@@ -150,11 +154,17 @@ function drawPassport() {
   $('#stamps').innerHTML = CITIES.map(c => session.seals.includes(c.id) && LESSONS[c.id]
     ? `<div class="stamp-slot got" title="${esc(c.name)}">${stampSVG(LESSONS[c.id], 96)}</div>`
     : `<div class="stamp-slot" style="--c:${ARTS[c.art].bg}" title="${esc(c.name)}"><span>${c.roman}</span></div>`).join('');
+  const got = (id) => session.seals.includes(id);
+  $('.cart-count').textContent = session.seals.length;
+  $('#cartoline').innerHTML = CITIES.map(c => `<figure>${cartolinaHTML(c, { collected: got(c.id), name: session.name, date: session.dates?.[c.id] || '' })}
+    <figcaption><span>${c.roman} · ${esc(c.name)}</span>${got(c.id) ? `<button class="link" data-dl="${c.id}">Scarica</button>` : ''}</figcaption></figure>`).join('');
   const z = [...session.zaino.values()];
   $('.zaino-empty').hidden = z.length > 0;
   $('.zaino-list').innerHTML = z.map(w => `<li><span class="it">${esc(w.it)}</span><span class="en">${esc(w.en)}</span></li>`).join('');
 }
 drawPassport();
+wireCartoline($('#cartoline'));
+$('#cartoline').addEventListener('click', (e) => { const b = e.target.closest('[data-dl]'); if (b) downloadCartolina(CITIES.find(x => x.id === b.dataset.dl)); });
 
 /* ---------- entering a city ---------- */
 const cityRoot = $('#city');
@@ -173,7 +183,7 @@ async function enterCity(id) {
       onClose: leaveCity,
       onZaino: () => { save(); drawPassport(); },
       onProfile: () => { save(); drawPassport(); },
-      onSeal: () => { if (!session.seals.includes(id)) session.seals.push(id); save(); drawPassport(); drawWall(); },
+      onSeal: () => { if (!session.seals.includes(id)) session.seals.push(id); session.dates = { ...(session.dates || {}), [id]: new Date().toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' }) }; save(); drawPassport(); drawWall(); },
     });
     cityId = id;
   }

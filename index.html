@@ -11,7 +11,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=6">
+<link rel="stylesheet" href="assets/css/style.css?v=7">
 </head>
 <body>
 <header class="top">
@@ -78,7 +78,7 @@
       <ul class="arts-strip"></ul>
     </div>
     <ul class="gallery" id="gallery"></ul>
-    <details class="credits" open><summary>Crediti delle immagini · image credits</summary><ul id="credits"></ul>
+    <details class="credits" open><summary>Crediti delle immagini · image credits</summary><ul id="credits"></ul><p class="credits-sub">Le foto delle città · city photos, from Wikimedia Commons</p><ul id="photo-credits"></ul>
       <p>Images from Wikimedia Commons. Paintings are in the public domain; on this site they are cropped and shown in black and white or in colour. All illustrations and maps are original.</p></details>
   </div>
 </section>
@@ -99,6 +99,8 @@
       </div>
       <div class="stamps" id="stamps"></div>
     </div>
+    <div class="cartoline-head"><h3>Le tue cartoline</h3><p><b class="cart-count">0</b> / 50 · finish a city to receive its postcard; click one to turn it over.</p></div>
+    <div class="cartoline" id="cartoline"></div>
     <div class="zaino">
       <h3>Il tuo zaino</h3>
       <p class="zaino-empty">The words you save in the cities appear here.</p>
@@ -143,6 +145,6 @@
 <div id="city" class="city-root" hidden></div>
 <div class="home-modal" hidden></div>
 
-<script type="module" src="assets/js/main.js?v=6"></script>
+<script type="module" src="assets/js/main.js?v=7"></script>
 </body>
 </html>

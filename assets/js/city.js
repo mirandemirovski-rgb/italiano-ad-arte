@@ -2,7 +2,8 @@
 // Progress is saved on this device by main.js (ctx.save). A finished city opens at its end and can be redone freely.
 import { speak, canSpeak, hasItalianVoice } from './speech.js';
 import { icon, piazzaScene, aostaPhoto, stampSVG } from './art.js';
-import { ARTS } from './cities.js';
+import { ARTS, CITIES } from './cities.js';
+import { cartolinaHTML, wireCartoline, downloadCartolina } from './cartoline.js';
 import { NATIONS } from './lessons/aosta.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -20,6 +21,7 @@ export function createCity(root, L, ctx) {
   S.done = S.done || new Set();
   S.zaino = S.zaino || new Map();
   let current = 0;
+  let justSealed = false;
   let audioOn = true;
 
   const fillIn = (t) => t
@@ -412,21 +414,31 @@ export function createCity(root, L, ctx) {
       ${r.wrong.length ? `<h4>Le correzioni</h4><ul class="fixes">${r.wrong.map(w => `<li><p class="q">${esc(w.q)}</p><p><span class="no">${esc(w.given || '(no answer)')}</span> <span class="yes">${esc(w.a)}</span></p>${w.why ? `<p class="small muted">${esc(w.why)}</p>` : ''}</li>`).join('')}</ul>` : ''}
       ${passed ? '<button class="btn wax" data-seal>Ricevi il timbro</button>' : '<button class="btn" data-retry>Riprova</button>'}</div>`;
     host.querySelector('[data-retry]')?.addEventListener('click', () => go(current));
-    host.querySelector('[data-seal]')?.addEventListener('click', () => { markDone('prova'); ctx.onSeal?.(); go(current); });
+    host.querySelector('[data-seal]')?.addEventListener('click', () => { markDone('prova'); ctx.onSeal?.(); justSealed = true; go(current); });
   }
   function sealed() {
     const box = h(`<section class="sealed"><div class="seal-stage">${stampSVG(L)}</div>
       <h4>Il timbro di ${esc(L.name)} è tuo.</h4>
       <p class="prose">${esc(S.name || 'Mimì')}, you passed the test with ${S.test.score} out of ${S.test.total}.${S.cipher ? ' The word of Aosta, <b>FOTO</b>, is printed on your stamp.' : ' The inscription under the arch still waits for you in “Alfabeto e numeri”.'}</p>
+      <div class="received">${cartolinaHTML(CITIES.find(x => x.id === L.id), { collected: true, name: S.name, date: S.dates?.[L.id] || new Date().toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' }) })}
+        <p>A postcard from ${esc(L.name)} for your collection. Click it to turn it over. <button class="link" data-card-dl>Scarica la cartolina</button></p></div>
       <p class="prose small">Your notebook holds everything you learned in Aosta: words, expressions, grammar, your conversations and the curiosities you saved. It is yours to keep.</p>
       <div class="sealed-actions"><button class="btn wax" data-pdf>Scarica il quaderno (PDF)</button><button class="btn" data-onward>Prossima scena</button></div>
       <p class="small redo"><button class="link" data-redo>Rifai la lezione dall’inizio</button> &nbsp;·&nbsp; <button class="link" data-retake>Rifai la prova</button></p>
       <p class="err" hidden></p></section>`);
     box.querySelector('[data-pdf]').addEventListener('click', () => pdf(box));
+    wireCartoline(box.querySelector('.received'));
+    box.querySelector('[data-card-dl]').addEventListener('click', () => downloadCartolina(CITIES.find(x => x.id === L.id)));
     box.querySelector('[data-onward]').addEventListener('click', onward);
     box.querySelector('[data-redo]').addEventListener('click', () => go(0));
     box.querySelector('[data-retake]').addEventListener('click', () => { retake = true; go(current); });
-    setTimeout(() => { if (room.dataset.id === 'prova' && room.contains(box)) onward(); }, 2600);
+    // the train only comes right after the stamp, and waits while the student looks at the postcard
+    if (justSealed) {
+      justSealed = false;
+      const t = setTimeout(() => { if (room.dataset.id === 'prova' && room.contains(box)) onward(); }, 4200);
+      box.addEventListener('pointerdown', () => clearTimeout(t), { once: true });
+      box.addEventListener('keydown', () => clearTimeout(t), { once: true });
+    }
   }
   async function pdf(box) {
     const b = box.querySelector('[data-pdf]'), err = box.querySelector('.err');
