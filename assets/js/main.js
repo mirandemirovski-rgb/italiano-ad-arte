@@ -164,6 +164,11 @@ function drawPassport() {
 }
 drawPassport();
 wireCartoline($('#cartoline'));
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('[data-contact]')) return;
+  const addr = 'ti.oohay@iksvorimednarim'.split('').reverse().join(''); // kept scrambled, never shown on the page
+  location.href = `mailto:${addr}?subject=${encodeURIComponent('Italiano ad arte')}&body=${encodeURIComponent('Ciao Miran,\n\n')}`;
+});
 $('#cartoline').addEventListener('click', (e) => { const b = e.target.closest('[data-dl]'); if (b) downloadCartolina(CITIES.find(x => x.id === b.dataset.dl)); });
 
 /* ---------- entering a city ---------- */

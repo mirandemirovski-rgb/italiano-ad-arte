@@ -11,7 +11,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=9">
+<link rel="stylesheet" href="assets/css/style.css?v=10">
 </head>
 <body>
 <header class="top">
@@ -22,6 +22,7 @@
     <button data-panel="p-pass">Passaporto <b class="pass-count">0/50</b></button>
     <button data-panel="p-metodo">Il metodo</button>
   </nav>
+  <button class="pill contact-btn" data-contact title="Write to Miran"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>Scrivimi</span></button>
   <button class="pill ticket-btn" data-ticket>Hai un biglietto?</button>
 </header>
 
@@ -61,6 +62,7 @@
     <div class="level-tabs" role="tablist" aria-label="Livelli"></div>
     <div class="wall" id="wall"></div>
   
+    <footer class="panel-credit"><span>Concept and Web Design by Miran Demirovski</span><button class="link" data-contact>Scrivimi</button></footer>
   </div>
 </section>
 
@@ -80,6 +82,7 @@
     <ul class="gallery" id="gallery"></ul>
     <details class="credits" open><summary>Crediti delle immagini · image credits</summary><ul id="credits"></ul><p class="credits-sub">Le foto delle città · city photos, from Wikimedia Commons</p><ul id="photo-credits"></ul>
       <p>Images from Wikimedia Commons. Paintings are in the public domain; on this site they are cropped and shown in black and white or in colour. All illustrations and maps are original.</p></details>
+    <footer class="panel-credit"><span>Concept and Web Design by Miran Demirovski</span><button class="link" data-contact>Scrivimi</button></footer>
   </div>
 </section>
 
@@ -121,6 +124,7 @@
       <li><span class="rn">VII</span><div><h3>La prova</h3><p>Fifteen questions, corrections at the end, and the city’s stamp.</p></div></li>
     </ol>
   
+    <footer class="panel-credit"><span>Concept and Web Design by Miran Demirovski</span><button class="link" data-contact>Scrivimi</button></footer>
   </div>
 </section>
 
@@ -139,12 +143,13 @@
     </div>
     <p class="fine">All texts, dialogues, illustrations and exercises are original. Italiano ad arte is an independent project, not affiliated with or endorsed by the institutions and publishers named above.</p>
   
+    <footer class="panel-credit"><span>Concept and Web Design by Miran Demirovski</span><button class="link" data-contact>Scrivimi</button></footer>
   </div>
 </section>
 
 <div id="city" class="city-root" hidden></div>
 <div class="home-modal" hidden></div>
 
-<script type="module" src="assets/js/main.js?v=9"></script>
+<script type="module" src="assets/js/main.js?v=10"></script>
 </body>
 </html>
