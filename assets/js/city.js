@@ -170,7 +170,7 @@ export function createCity(root, L, ctx) {
     h(`<section class="r-head"><h3>La piazza</h3><p class="lede">Aosta at dawn, through the lens</p></section>`);
     h(`<p class="prose">${esc(P.intro)}</p>`);
     const mission = h(`<p class="mission" aria-live="polite"></p>`);
-    const CRED = { arco: 'Vinpao, CC BY-SA 4.0', montagna: 'Mario Gabinio, CC BY 3.0 it', neve: 'Mario Gabinio, CC BY 3.0 it', sole: 'Vinpao, CC BY-SA 4.0', panetteria: 'Berenice Abbott, public domain', pane: 'Marica Massaro, CC BY-SA 4.0', caffe: 'Italy Chronicles Photos, CC BY 2.0', gatto: 'Андрей Романенко, CC BY-SA 3.0', fontana: 'Bramfab, CC BY-SA 4.0', chiesa: 'DimiTalen, CC0', cartello: 'Druelle Guillaume, CC BY 3.0', macchina: 'Nori Hui, CC BY 3.0' };
+    const CRED = { arco: 'Vinpao, CC BY-SA 4.0', montagna: 'Mario Gabinio, CC BY 3.0 it', neve: 'Mario Gabinio, CC BY 3.0 it', sole: 'Jiří Bubeníček, CC BY-SA 4.0', panetteria: 'Berenice Abbott, public domain', pane: 'Marica Massaro, CC BY-SA 4.0', caffe: 'Italy Chronicles Photos, CC BY 2.0', gatto: 'Андрей Романенко, CC BY-SA 3.0', fontana: 'Bramfab, CC BY-SA 4.0', chiesa: 'DimiTalen, CC0', cartello: 'Druelle Guillaume, CC BY 3.0', macchina: 'Nori Hui, CC BY 3.0' };
     const fig = h(`<figure class="contact">
       <p class="cs-edge" aria-hidden="true"><span>MIMÌ 400</span><span>AOSTA · ALBA</span><span>→ 1</span></p>
       <div class="cs-grid">${P.spots.map((s, i) => `<button class="frame" data-spot="${s.id}" aria-label="${esc(s.it)}"><img src="assets/img/lesson/aosta/${s.id}.jpg" alt="" loading="lazy" decoding="async"><span class="fn">${i + 1}</span><span class="mark" aria-hidden="true"></span></button>`).join('')}
