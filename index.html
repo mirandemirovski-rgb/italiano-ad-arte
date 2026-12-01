@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Italiano ad arte · Learn Italian through art, one city at a time</title>
+<meta name="description" content="A complete Italian course from A1 to B1. Fifty Italian cities, fifty art forms: photography in Aosta, cinema in Turin, painting in Florence. Start free in Aosta.">
+<meta name="theme-color" content="#F4F2ED">
+<meta property="og:title" content="Italiano ad arte">
+<meta property="og:description" content="Learn Italian through art, one city at a time. Fifty cities, A1 to B1. Start free in Aosta.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=1">
+</head>
+<body>
+<a class="skip" href="#citta">Vai alle città</a>
+
+<header class="top">
+  <a class="wordmark" href="#" aria-label="Italiano ad arte, home">Italiano <span>ad arte</span></a>
+  <nav class="top-nav" aria-label="Sezioni">
+    <a href="#citta">Le città</a>
+    <a href="#stanze">Come funziona</a>
+    <a href="#passaporto">Passaporto <b class="pass-count">0/50</b></a>
+    <a href="#metodo">Il metodo</a>
+  </nav>
+  <button class="pill ticket-btn" data-ticket>Hai un biglietto?</button>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-t">
+    <div class="hero-text">
+      <p class="eyebrow">50 città · dal livello A1 al B1</p>
+      <h1 id="hero-t">Impara l’italiano <span class="line2">con <span class="rot" aria-live="off"><span class="rot-word">la fotografia</span></span></span></h1>
+      <p class="hero-lead">A real Italian course, one city at a time. Every lesson is a scene from Italian art: photography in Aosta, cinema in Turin, painting in Florence, opera in Verona.</p>
+      <div class="hero-cta">
+        <button class="btn primary" data-open="aosta">Entra ad Aosta <span class="free">gratis</span></button>
+        <a class="link-arrow" href="#citta">Guarda le 50 città</a>
+      </div>
+      <p class="hero-small">No sign-up, nothing to install. Works on your phone.</p>
+    </div>
+    <figure class="hero-poster" data-open="aosta" tabindex="0" role="button" aria-label="Entra nella scena di Aosta">
+      <div class="poster-img"></div>
+      <figcaption><span class="cap-n">Scena I</span><span class="cap-city">Aosta</span><span class="cap-art it">la fotografia</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="band" aria-label="Le arti del corso">
+    <ul class="arts-strip"></ul>
+  </section>
+
+  <section id="citta" class="block" aria-labelledby="citta-t">
+    <div class="block-head">
+      <h2 id="citta-t">Cinquanta città, <span class="it">cinquanta scene</span></h2>
+      <p>Each city teaches one part of the language through one art form. The colour of a city is the colour of its art. Aosta is open now; the next cities open with your ticket.</p>
+    </div>
+    <div class="level-tabs" role="tablist" aria-label="Livelli"></div>
+    <div class="wall" id="wall"></div>
+  </section>
+
+  <section id="stanze" class="block" aria-labelledby="stanze-t">
+    <div class="block-head">
+      <h2 id="stanze-t">Dentro una città: <span class="it">sette stanze</span></h2>
+      <p>Every city is a complete lesson, built like a unit of a serious coursebook. Move freely between the rooms; finish them all to earn the city’s stamp.</p>
+    </div>
+    <ol class="rooms-list">
+      <li><span class="rn">I</span><div><h3>Lo scatto</h3><p>The opening scene: a first text to read and hear, word by word.</p></div></li>
+      <li><span class="rn">II</span><div><h3>La piazza</h3><p>An illustrated square: discover words, articles and culture, and save them.</p></div></li>
+      <li><span class="rn">III</span><div><h3>I dialoghi</h3><p>Real conversations written with your own name, formal and informal.</p></div></li>
+      <li><span class="rn">IV</span><div><h3>Saluti e gesti</h3><p>What Italians say, when, and to whom.</p></div></li>
+      <li><span class="rn">V</span><div><h3>Grammatica</h3><p>Clear tables and a drill with a correction for every mistake.</p></div></li>
+      <li><span class="rn">VI</span><div><h3>Suoni e numeri</h3><p>Pronunciation, spelling, numbers, and a word hidden in the city.</p></div></li>
+      <li><span class="rn">VII</span><div><h3>La prova</h3><p>Fifteen questions, corrections at the end, and the city’s stamp.</p></div></li>
+    </ol>
+  </section>
+
+  <section id="passaporto" class="block passport-block" aria-labelledby="pass-t">
+    <div class="block-head">
+      <h2 id="pass-t">Il tuo passaporto</h2>
+      <p>Every finished city leaves a stamp. Your progress stays on this device, and you can download your notebook at the end of each city.</p>
+    </div>
+    <div class="passport">
+      <div class="pass-id">
+        <p class="pass-label">Passaporto culturale</p>
+        <p class="pass-name">—</p>
+        <p class="pass-stat"><b class="pass-count">0/50</b> città</p>
+      </div>
+      <div class="stamps" id="stamps"></div>
+    </div>
+    <div class="zaino">
+      <h3>Il tuo zaino</h3>
+      <p class="zaino-empty">The words you save in the cities appear here.</p>
+      <ul class="zaino-list"></ul>
+    </div>
+  </section>
+
+  <section id="metodo" class="block" aria-labelledby="metodo-t">
+    <div class="block-head">
+      <h2 id="metodo-t">Il metodo</h2>
+      <p>Art is the setting. The course underneath is serious.</p>
+    </div>
+    <div class="method">
+      <div><h3>I livelli</h3><p>The course follows the Common European Framework of Reference (CEFR): A1 in the North, A2 from the Venetian lagoon to central Italy, B1 from Rome to the South and the islands. Every few cities, a test city reviews everything so far.</p></div>
+      <div><h3>Ogni città, una lezione</h3><p>Clear goals, vocabulary in context with audio, grammar in the order of the major coursebooks, dialogues, reading, listening and writing, culture, exercises and a final test.</p></div>
+      <div><h3>Le fonti</h3><p>The CEFR descriptors of the Council of Europe; the reference syllabi of the Italian certificates CILS (Università per Stranieri di Siena), CELI (Università per Stranieri di Perugia), PLIDA (Società Dante Alighieri) and CERT.IT (Università Roma Tre); the progression of coursebooks such as <i>Nuovo Espresso</i> and <i>Nuovissimo Progetto italiano</i>.</p></div>
+    </div>
+    <p class="fine">All texts, dialogues, illustrations and exercises are original. Italiano ad arte is an independent project, not affiliated with or endorsed by the institutions and publishers named above.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot-mark">Italiano <span>ad arte</span></p>
+  <p class="credit">Concept and Web Design by Miran Demirovski</p>
+</footer>
+
+<div id="city" class="city-root" hidden></div>
+<div class="home-modal" hidden></div>
+
+<script type="module" src="assets/js/main.js?v=1"></script>
+</body>
+</html>
