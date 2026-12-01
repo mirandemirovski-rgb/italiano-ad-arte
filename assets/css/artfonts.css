@@ -1,39 +1,32 @@
-/* One display face per art form, for city names (all SIL Open Font License, files in assets/fonts/art) */
-@font-face { font-family: 'Italiana'; src: url('../fonts/art/italiana.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Limelight'; src: url('../fonts/art/limelight.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'IM Fell English'; src: url('../fonts/art/im-fell-english.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Gloock'; src: url('../fonts/art/gloock.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Rye'; src: url('../fonts/art/rye.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Big Shoulders Display'; src: url('../fonts/art/big-shoulders-display.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: 'Monoton'; src: url('../fonts/art/monoton.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Bodoni Moda'; src: url('../fonts/art/bodoni-moda.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
-@font-face { font-family: 'Syne'; src: url('../fonts/art/syne.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
-@font-face { font-family: 'Poiret One'; src: url('../fonts/art/poiret-one.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Cinzel'; src: url('../fonts/art/cinzel.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
-@font-face { font-family: 'Unbounded'; src: url('../fonts/art/unbounded.woff2') format('woff2'); font-weight: 200 900; font-display: swap; }
-@font-face { font-family: 'Fraunces'; src: url('../fonts/art/fraunces.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: 'Rampart One'; src: url('../fonts/art/rampart-one.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+/* One elegant display face per art form, for city names (all SIL Open Font License, files in assets/fonts/art) */
+@font-face { font-family: 'Italiana'; src: url('../fonts/art/italiana.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Federo'; src: url('../fonts/art/federo.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'IM Fell English'; src: url('../fonts/art/im-fell-english.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Gloock'; src: url('../fonts/art/gloock.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Della Respira'; src: url('../fonts/art/della-respira.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Josefin Sans'; src: url('../fonts/art/josefin-sans.woff2') format('woff2'); font-weight: 100 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Pinyon Script'; src: url('../fonts/art/pinyon-script.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Bodoni Moda'; src: url('../fonts/art/bodoni-moda.woff2') format('woff2'); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Jost'; src: url('../fonts/art/jost.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Poiret One'; src: url('../fonts/art/poiret-one.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Cinzel'; src: url('../fonts/art/cinzel.woff2') format('woff2'); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Tenor Sans'; src: url('../fonts/art/tenor-sans.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('../fonts/art/cormorant-garamond-italic.woff2') format('woff2'); font-weight: 300 700; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Cinzel Decorative'; src: url('../fonts/art/cinzel-decorative.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
 
-/* the face of each art form */
-[data-art='fotografia'] .af, .af[data-art='fotografia'] { font-family:'Italiana';font-weight:400;letter-spacing:.02em; font-stretch: 100%; text-transform: none; }
-[data-art='cinema'] .af, .af[data-art='cinema'] { font-family:'Limelight';font-weight:400; font-stretch: 100%; text-transform: none; }
-[data-art='letteratura'] .af, .af[data-art='letteratura'] { font-family:'IM Fell English';font-weight:400; font-stretch: 100%; text-transform: none; }
-[data-art='poesia'] .af, .af[data-art='poesia'] { font-family:'Gloock';font-weight:400; font-stretch: 100%; text-transform: none; }
-[data-art='teatro'] .af, .af[data-art='teatro'] { font-family:'Rye';font-weight:400; font-stretch: 100%; text-transform: none; }
-[data-art='architettura'] .af, .af[data-art='architettura'] { font-family:'Big Shoulders Display';font-weight:900;letter-spacing:-.01em; font-stretch: 100%; text-transform: none; }
-[data-art='musica'] .af, .af[data-art='musica'] { font-family:'Monoton';font-weight:400; font-stretch: 100%; text-transform: none; }
-[data-art='opera'] .af, .af[data-art='opera'] { font-family:'Bodoni Moda';font-weight:800;font-style:normal; font-stretch: 100%; text-transform: none; }
-[data-art='design'] .af, .af[data-art='design'] { font-family:'Syne';font-weight:800;letter-spacing:-.03em; font-stretch: 100%; text-transform: none; }
-[data-art='moda'] .af, .af[data-art='moda'] { font-family:'Poiret One';font-weight:400;letter-spacing:.04em; font-stretch: 100%; text-transform: none; }
-[data-art='scultura'] .af, .af[data-art='scultura'] { font-family:'Cinzel';font-weight:700; font-stretch: 100%; text-transform: none; }
-[data-art='contemporanea'] .af, .af[data-art='contemporanea'] { font-family:'Unbounded';font-weight:800;letter-spacing:-.03em; font-stretch: 100%; text-transform: none; }
-[data-art='pittura'] .af, .af[data-art='pittura'] { font-family:'Fraunces';font-weight:700;font-variation-settings:'SOFT' 100,'WONK' 1; font-stretch: 100%; text-transform: none; }
-[data-art='mosaico'] .af, .af[data-art='mosaico'] { font-family:'Rampart One';font-weight:400; font-stretch: 100%; text-transform: none; }
-
-/* each face is drawn at its own size, so all names feel equally big */
-.af { display: inline-block; font-size: calc(1em * var(--afs, 1)); line-height: .95; max-width: 100%; overflow-wrap: anywhere; }
-[data-art='fotografia'] .af { --afs: 1.08; } [data-art='cinema'] .af { --afs: .86; } [data-art='letteratura'] .af { --afs: 1.02; }
-[data-art='poesia'] .af { --afs: .96; } [data-art='teatro'] .af { --afs: .9; } [data-art='architettura'] .af { --afs: 1.1; }
-[data-art='musica'] .af { --afs: .74; } [data-art='opera'] .af { --afs: .92; } [data-art='design'] .af { --afs: .8; }
-[data-art='moda'] .af { --afs: 1.06; } [data-art='scultura'] .af { --afs: .78; } [data-art='contemporanea'] .af { --afs: .76; }
-[data-art='pittura'] .af { --afs: .94; } [data-art='mosaico'] .af { --afs: .84; }
+/* the face of each art form, drawn at its own size so all names feel equally big */
+.af { display: inline-block; font-size: calc(1em * var(--afs, 1)); line-height: .98; max-width: 100%; overflow-wrap: normal; font-stretch: 100%; text-transform: none; }
+[data-art='fotografia'] .af { font-family: 'Italiana', var(--serif); font-weight:400;letter-spacing:.02em; --afs: 1.08; }
+[data-art='cinema'] .af { font-family: 'Federo', var(--serif); font-weight:400;letter-spacing:.01em; --afs: 1.0; }
+[data-art='letteratura'] .af { font-family: 'IM Fell English', var(--serif); font-weight:400; --afs: 1.04; }
+[data-art='poesia'] .af { font-family: 'Gloock', var(--serif); font-weight:400; --afs: 0.96; }
+[data-art='teatro'] .af { font-family: 'Della Respira', var(--serif); font-weight:400;letter-spacing:.01em; --afs: 1.0; }
+[data-art='architettura'] .af { font-family: 'Josefin Sans', var(--serif); font-weight:300;letter-spacing:.01em; --afs: 1.0; }
+[data-art='musica'] .af { font-family: 'Pinyon Script', var(--serif); font-weight:400; --afs: 1.12; }
+[data-art='opera'] .af { font-family: 'Bodoni Moda', var(--serif); font-weight:500;font-style:normal; --afs: 0.96; }
+[data-art='design'] .af { font-family: 'Jost', var(--serif); font-weight:300;letter-spacing:-.01em; --afs: 1.02; }
+[data-art='moda'] .af { font-family: 'Poiret One', var(--serif); font-weight:400;letter-spacing:.04em; --afs: 1.06; }
+[data-art='scultura'] .af { font-family: 'Cinzel', var(--serif); font-weight:500; --afs: 0.7; }
+[data-art='contemporanea'] .af { font-family: 'Tenor Sans', var(--serif); font-weight:400;letter-spacing:.01em; --afs: 0.96; }
+[data-art='pittura'] .af { font-family: 'Cormorant Garamond', var(--serif); font-weight:500;font-style:italic; --afs: 1.12; }
+[data-art='mosaico'] .af { font-family: 'Cinzel Decorative', var(--serif); font-weight:700; --afs: 0.64; }

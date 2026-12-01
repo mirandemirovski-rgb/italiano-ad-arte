@@ -82,6 +82,12 @@ $('#photo-credits').innerHTML = CITIES.map(c => { const p = PHOTOS[c.id]; return
 /* ---------- the illustrated map ---------- */
 const mapCard = $('.map-card');
 const welcome = $('.welcome');
+// shrink an art-font city name until it fits its box
+export function fitName(el) {
+  if (!el) return;
+  const go = () => { el.style.fontSize = ''; let s = 1; const box = el.parentElement.clientWidth; if (!box) return; while (el.scrollWidth > box + 1 && s > .5) { s -= .04; el.style.fontSize = `calc(1em * var(--afs, 1) * ${s.toFixed(2)})`; } };
+  go(); document.fonts.ready.then(go);
+}
 function showCard(c, quiet) {
   if (!quiet) { mapCard.hidden = false; if (innerWidth < 900) welcome.hidden = true; }
   const a = ARTS[c.art], done = session.seals.includes(c.id);
@@ -90,6 +96,7 @@ function showCard(c, quiet) {
     <figure class="mc-img"><img src="assets/photos/${c.id}.jpg" alt="${esc(c.name)}" decoding="async"><figcaption>Foto: ${esc(PHOTOS[c.id].by)} · ${esc(PHOTOS[c.id].lic)}</figcaption></figure>
     <p class="mc-city" data-art="${c.art}"><span class="af">${esc(c.name)}</span></p><p class="mc-art it">${esc(a.it)}</p><p class="mc-why">${esc(c.why)}</p>
     <button class="btn ${c.open ? 'primary' : ''}" data-mc="${c.id}">${c.open ? (done ? 'Rientra' : 'Entra ad ' + esc(c.name)) : 'Biglietto richiesto'}</button>`;
+  fitName(mapCard.querySelector('.mc-city .af'));
 }
 function openFromMap(c) { if (c.open) enterCity(c.id); else ticketDialog(c); }
 let map = null;

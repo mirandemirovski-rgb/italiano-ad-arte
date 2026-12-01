@@ -78,6 +78,7 @@ export function createCity(root, L, ctx) {
     $('.cv-main').focus({ preventScroll: true });
   }
 
+  { const t = root.querySelector('#cv-title .af'); const fit = () => { t.style.fontSize = ''; let s = 1; if (!t.parentElement.clientWidth) return; while (t.scrollWidth > t.parentElement.clientWidth + 1 && s > .5) { s -= .04; t.style.fontSize = `calc(1em * var(--afs, 1) * ${s.toFixed(2)})`; } }; fit(); document.fonts.ready.then(fit); }
   root.addEventListener('click', (e) => {
     const w = e.target.closest('.w');
     if (w && audioOn) speak(w.dataset.say);
