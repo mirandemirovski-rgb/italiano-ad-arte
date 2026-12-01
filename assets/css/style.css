@@ -490,7 +490,7 @@ h1 .line2 { display: block; }
 .m-lbl { font: 700 15px var(--sans); fill: #141414; paint-order: stroke; stroke: #FFFDF8; stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
 .pin { cursor: pointer; outline: none; }
 .pin .dot { stroke: #FFFFFF; stroke-width: 3; transition: transform .2s cubic-bezier(.3, 1.6, .5, 1); transform-box: fill-box; transform-origin: center; }
-.pin:hover .dot, .pin.sel .dot, .pin:focus-visible .dot { transform: scale(1.45); stroke: #141414; }
+.pin:hover .dot { transform: scale(1.35); stroke: #141414; }
 .pin.open .dot { stroke: #141414; stroke-width: 3; }
 .pin .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2s ease-out infinite; opacity: .5; pointer-events: none; }
 @keyframes pulse { from { transform: scale(1); opacity: .55; } to { transform: scale(3); opacity: 0; } }
@@ -617,3 +617,29 @@ body { overflow: hidden; }
 }
 .top { z-index: 26; }
 @media (min-width: 901px) { .welcome { width: min(450px, 34vw); padding: 26px 26px 22px; } .welcome h1 { font-size: clamp(40px, 4vw, 66px); } .map-card { width: 300px; } }
+
+/* ---------- map details: constant-size pins, hover label, intro ---------- */
+.pin-s { scale: var(--ps, 1); transition: scale .12s linear; }
+.sea .m-sea { scale: var(--ps, 1); }
+.m-land { vector-effect: non-scaling-stroke; stroke-width: 2.2; }
+.pin .dot { transform-box: fill-box; transform-origin: center; }
+.pin:focus-visible .dot { stroke: #141414; stroke-width: 4; transform: scale(1.5); }
+.map-host:focus-visible { outline: 3px solid #141414; outline-offset: -6px; }
+.imap .pin, .imap .mark, .imap .sea { cursor: pointer; }
+.imap.dragging, .imap.dragging * { cursor: grabbing; }
+.pin.sel .m-lbl, .pin:hover .m-lbl { display: block !important; }
+.pin.sel .dot { stroke: #141414; transform: scale(1.5); }
+.tip { position: fixed; left: 0; top: 0; z-index: 30; pointer-events: none; display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 10px; background: #141414; color: #F4F2ED; font-size: 14px; white-space: nowrap; box-shadow: 0 10px 24px -14px rgba(0, 0, 0, .6); }
+.tip .it { padding: 0 8px 1px; border-radius: 999px; background: var(--c); color: var(--o); font-size: 16px; font-style: italic; }
+.tip i { font-style: normal; font-size: 12px; color: #B9B4AA; }
+.mc-draw { width: 120px; height: 90px; margin: 10px 0 -6px; overflow: visible; }
+/* the opening moment: the land appears, then the cities drop in one by one */
+.imap.intro .m-land, .imap.intro .pins, .imap.intro .mark { opacity: 0; }
+.imap.intro.go .m-land { opacity: 1; transition: opacity .6s ease; }
+.imap.intro.go .mark { opacity: 1; transition: opacity .6s ease .35s; }
+.imap.intro.go .pins { opacity: 1; }
+.imap.intro.go:not(.still) .pin-s { animation: drop .5s cubic-bezier(.3, 1.6, .5, 1) backwards; animation-delay: calc(.45s + var(--i) * 22ms); }
+@keyframes drop { from { opacity: 0; translate: 0 -18px; } }
+.welcome { animation: rise .6s cubic-bezier(.2, .8, .2, 1) .2s backwards; }
+@media (hover: none) { .tip { display: none; } }
+.ms { scale: calc(var(--sc, 1) * var(--ms, 1)); }

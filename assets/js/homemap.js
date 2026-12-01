@@ -10,7 +10,7 @@ const r1 = (n) => Math.round(n * 10) / 10;
 const K = { ink: '#141414', red: '#E2402A', sun: '#F3C22F', blue: '#2B57D6', green: '#2F8A5F', stone: '#E8DFCB', stone2: '#D2C3A3', terra: '#C8553A', white: '#FFFFFF', snow: '#F7F9FF', mount: '#9FB3D9' };
 
 // Each drawing sits on (0,0) = its base, about 40 units tall.
-const LM = {
+export const LM = {
   arco: `<path fill="${K.stone2}" d="M-16,0V-26H16V0H8V-12A8,8 0 0 0-8,-12V0Z"/><rect fill="${K.stone}" x="-19" y="-31" width="38" height="6"/>`,
   mole: `<path fill="${K.stone}" d="M-12,0V-14H12V0Z"/><path fill="${K.stone2}" d="M-10,-14Q0,-34 10,-14Z"/><path fill="${K.ink}" d="M-2,-28L0,-58L2,-28Z"/><circle cx="0" cy="-59" r="2" fill="${K.sun}"/>`,
   duomo: `<path fill="${K.white}" stroke="${K.ink}" stroke-width="1.2" d="M-20,0V-14L-14,-20V-30L-12,-36L-10,-30V-22L-4,-26V-34L-2,-40L0,-48L2,-40L4,-34V-26L10,-22V-30L12,-36L14,-30V-20L20,-14V0Z"/><circle cx="0" cy="-50" r="1.8" fill="${K.sun}"/><path d="M-8,0V-8A3,3 0 0 1-2,-8V0M2,0V-8A3,3 0 0 1 8,-8V0" fill="none" stroke="${K.ink}" stroke-width="1"/>`,
@@ -66,26 +66,28 @@ export const SEAS = [
 ];
 const LABELS = ['aosta', 'torino', 'milano', 'venezia', 'bologna', 'firenze', 'roma', 'napoli', 'bari', 'palermo', 'cagliari', 'genova', 'trieste', 'reggio'];
 const ITALY = { x: 360, y: 40, w: 900, h: 1080 };
+const MINW = 300; // the closest zoom, in map units across the screen
 
-export function drawMap(host, { done = [], onPick, onOpen, onMark, onHide, focusPad = () => ({ left: 0, right: 0, top: 0, bottom: 0 }) }) {
+export function drawMap(host, { done = [], onPick, onOpen, onMark, onHide, onHover, onHoverMove, onView, intro = false, focusPad = () => ({ left: 0, right: 0, top: 0, bottom: 0 }) }) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const B = 3000;
   const alps = ALPS.map(([lo, la], i) => { const [x, y] = P(lo, la); const h = 40 + (i % 3) * 12; return `<g transform="translate(${r1(x)} ${r1(y)})"><path fill="${K.mount}" d="M-${h * .8},0L0,-${h}L${h * .8},0Z"/><path fill="${K.snow}" d="M0,-${h}L-${h * .26},-${h * .66}L-${h * .08},-${h * .72}L0,-${h * .62}L${h * .1},-${h * .72}L${h * .26},-${h * .66}Z"/></g>`; }).join('');
   const hills = HILLS.map(([lo, la], i) => { const [x, y] = P(lo, la); const w = 34 + (i % 3) * 8; return `<path fill="${i % 2 ? '#CFE3C4' : '#BFD9B2'}" d="M${r1(x - w)},${r1(y)}Q${r1(x - w / 2)},${r1(y - 22)} ${r1(x)},${r1(y - 18)}T${r1(x + w)},${r1(y)}Z"/>`; }).join('');
-  const deco = DECOR.map(([k, lo, la, sc]) => { const [x, y] = P(lo, la); return `<g transform="translate(${r1(x)} ${r1(y)}) scale(${sc})">${LM[k]}</g>`; }).join('');
-  const marks = MARKS.map(([k, lo, la, sc], i) => { const [x, y] = P(lo, la); return `<g class="mark" data-mark="${i}" tabindex="0" role="button" aria-label="${MARKS[i][4]}" transform="translate(${r1(x)} ${r1(y)}) scale(${sc})">${LM[k]}<rect class="hit" x="-30" y="-50" width="60" height="54" fill="transparent"/></g>`; }).join('');
-  const seas = SEAS.map(([t, lo, la], i) => { const [x, y] = P(lo, la); return `<text class="m-sea" data-sea="${i}" x="${r1(x)}" y="${r1(y)}" text-anchor="middle">${t}</text>`; }).join('');
+  const deco = DECOR.map(([k, lo, la, sc]) => { const [x, y] = P(lo, la); return `<g transform="translate(${r1(x)} ${r1(y)})"><g class="ms" style="--sc:${sc}">${LM[k]}</g></g>`; }).join('');
+  const marks = MARKS.map(([k, lo, la, sc], i) => { const [x, y] = P(lo, la); return `<g class="mark" data-mark="${i}" tabindex="0" role="button" aria-label="${MARKS[i][4]}" transform="translate(${r1(x)} ${r1(y)})"><g class="ms" style="--sc:${sc}">${LM[k]}<rect class="hit" x="-30" y="-50" width="60" height="54" fill="transparent"/></g></g>`; }).join('');
+  const seas = SEAS.map(([t, lo, la], i) => { const [x, y] = P(lo, la); return `<g class="sea" data-sea="${i}" transform="translate(${r1(x)} ${r1(y)})"><text class="m-sea" text-anchor="middle">${t}</text></g>`; }).join('');
   const waves = Array.from({ length: 90 }, (_, i) => { const x = -300 + (i * 197) % 2200, y = -250 + (i * 311) % 1700; return `<path class="m-wave" d="M${x},${y}q6,-5 12,0t12,0"/>`; }).join('');
-  const pins = CITIES.map(c => {
+  const pins = CITIES.map((c, i) => {
     const [x, y] = P(c.lon, c.lat), a = ARTS[c.art], got = done.includes(c.id), major = LABELS.includes(c.id);
-    return `<g class="pin ${c.open ? 'open' : ''} ${got ? 'got' : ''} ${major ? 'major' : ''}" data-city="${c.id}" tabindex="0" role="button" aria-label="${c.name}, ${a.en}">
-      ${c.open ? `<circle class="pulse" cx="${r1(x)}" cy="${r1(y)}" r="11" fill="${a.bg}"/>` : ''}
-      <circle class="dot" cx="${r1(x)}" cy="${r1(y)}" r="${c.open ? 11 : 8.5}" fill="${a.bg}"/>
-      ${got ? `<path d="M${r1(x - 4)},${r1(y)}l3,3 5,-6" fill="none" stroke="${a.fg}" stroke-width="2.2" stroke-linecap="round"/>` : ''}
-      <circle class="hit" cx="${r1(x)}" cy="${r1(y)}" r="16" fill="transparent"/>
-      <text class="m-lbl ${major ? '' : 'small'}" x="${r1(x + (major ? 13 : 11))}" y="${r1(y + (major ? 5 : 4))}">${c.name}</text></g>`;
+    return `<g class="pin ${c.open ? 'open' : ''} ${got ? 'got' : ''} ${major ? 'major' : ''}" data-city="${c.id}" tabindex="0" role="button" aria-label="${c.name}, ${a.it}" transform="translate(${r1(x)} ${r1(y)})" style="--i:${i}">
+      <g class="pin-s">
+      ${c.open ? `<circle class="pulse" r="11" fill="${a.bg}"/>` : ''}
+      <circle class="dot" r="${c.open ? 11 : 8}" fill="${a.bg}"/>
+      ${got ? `<path d="M-4,0l3,3 5,-6" fill="none" stroke="${a.fg}" stroke-width="2.2" stroke-linecap="round"/>` : ''}
+      <circle class="hit" r="17" fill="transparent"/>
+      <text class="m-lbl ${major ? '' : 'small'}" x="${major ? 15 : 13}" y="5">${c.name}</text></g></g>`;
   }).join('');
-  host.innerHTML = `<svg class="imap" role="group" aria-label="Mappa d’Italia con le 50 città del corso" preserveAspectRatio="xMidYMid meet">
+  host.innerHTML = `<svg class="imap intro" role="group" aria-label="Mappa d’Italia con le 50 città del corso" preserveAspectRatio="xMidYMid meet">
     <rect x="-${B}" y="-${B}" width="${B * 3}" height="${B * 3}" fill="#D7E5F7"/>
     ${waves}
     <path d="${GEO.italy}" fill="#B9CDEB" transform="translate(5 7)"/>
@@ -95,15 +97,24 @@ export function drawMap(host, { done = [], onPick, onOpen, onMark, onHide, focus
     <g class="pins">${pins}</g>
   </svg>`;
   const svg = host.querySelector('svg');
+  svg.addEventListener('pointerleave', () => onHover?.(null));
 
   /* ---------- view: pan and zoom ---------- */
   const view = { x: 0, y: 0, w: 1000, h: 1000 };
   const box = () => svg.getBoundingClientRect();
   const aspect = () => { const r = box(); return Math.max(1, r.width) / Math.max(1, r.height); };
-  const apply = () => { svg.setAttribute('viewBox', `${r1(view.x)} ${r1(view.y)} ${r1(view.w)} ${r1(view.h)}`); svg.classList.toggle('near', view.w / Math.max(1, box().width) < .62); };
+  // k = map units per screen pixel; pins, names and seas are counter-scaled so they keep their size on screen
+  const apply = () => {
+    svg.setAttribute('viewBox', `${r1(view.x)} ${r1(view.y)} ${r1(view.w)} ${r1(view.h)}`);
+    const k = view.w / Math.max(1, box().width);
+    svg.style.setProperty('--ps', Math.min(1.5, Math.max(.32, k / 1.05)).toFixed(3));
+    svg.style.setProperty('--ms', Math.min(1.2, Math.max(.45, Math.pow(k / 1.05, .65))).toFixed(3)); // landmarks grow gently when zooming in
+    svg.classList.toggle('near', k < .95);
+    onView?.(k);
+  };
   function clamp(v) {
     const a = aspect();
-    const maxW = Math.max(ITALY.w * 1.7, ITALY.h * 1.7 * a), minW = 170;
+    const maxW = Math.max(ITALY.w * 1.7, ITALY.h * 1.7 * a), minW = MINW;
     const cx = v.x + v.w / 2, cy = v.y + (v.h || v.w / a) / 2;
     v.w = Math.min(Math.max(v.w, minW), maxW); v.h = v.w / a;
     v.x = cx - v.w / 2; v.y = cy - v.h / 2;
@@ -130,33 +141,58 @@ export function drawMap(host, { done = [], onPick, onOpen, onMark, onHide, focus
   const toWorld = (cx, cy) => { const r = box(); return [view.x + (cx - r.left) / r.width * view.w, view.y + (cy - r.top) / r.height * view.h]; };
   function zoomAt(cx, cy, f) {
     const [wx, wy] = toWorld(cx, cy), r = box(), a = aspect();
-    const nw = Math.min(Math.max(view.w / f, 170), Math.max(ITALY.w * 1.7, ITALY.h * 1.7 * a));
+    const nw = Math.min(Math.max(view.w / f, MINW), Math.max(ITALY.w * 1.7, ITALY.h * 1.7 * a));
     const fx = (cx - r.left) / r.width, fy = (cy - r.top) / r.height;
     Object.assign(view, clamp({ x: wx - fx * nw, y: wy - fy * (nw / a), w: nw, h: nw / a })); apply();
   }
+  function zoomAnim(cx, cy, f, dur = 420) {
+    const [wx, wy] = toWorld(cx, cy), r = box(), a = aspect();
+    const nw = Math.min(Math.max(view.w / f, MINW), Math.max(ITALY.w * 1.7, ITALY.h * 1.7 * a));
+    const fx = (cx - r.left) / r.width, fy = (cy - r.top) / r.height;
+    animateTo(clamp({ x: wx - fx * nw, y: wy - fy * (nw / a), w: nw, h: nw / a }), dur);
+  }
   svg.addEventListener('wheel', (e) => { e.preventDefault(); cancelAnimationFrame(anim); zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0016))); }, { passive: false });
   const ptrs = new Map();
-  let dragged = false, last = null, down = null, startDist = 0, startW = 0, ptr = 'mouse';
+  let dragged = false, last = null, down = null, startDist = 0, startW = 0, ptr = 'mouse', vel = [0, 0], lastT = 0, lastTap = 0;
   svg.addEventListener('pointerdown', (e) => {
     ptr = e.pointerType; ptrs.set(e.pointerId, [e.clientX, e.clientY]); cancelAnimationFrame(anim);
     dragged = false; down = last = [e.clientX, e.clientY];
     if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; startDist = Math.hypot(a[0] - b[0], a[1] - b[1]); startW = view.w; }
   });
   svg.addEventListener('pointermove', (e) => {
-    if (!ptrs.has(e.pointerId)) { if (e.pointerType === 'mouse') hover(e.target); return; }
+    if (!ptrs.has(e.pointerId)) { if (e.pointerType === 'mouse') { hover(e.target); onHoverMove?.(e); } return; }
     ptrs.set(e.pointerId, [e.clientX, e.clientY]);
     if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]); zoomAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, view.w / (startW * startDist / d)); dragged = true; return; }
     if (!dragged && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6) return;
     if (!svg.hasPointerCapture(e.pointerId)) { try { svg.setPointerCapture(e.pointerId); } catch { /* */ } }
-    const r = box(); view.x -= (e.clientX - last[0]) / r.width * view.w; view.y -= (e.clientY - last[1]) / r.height * view.h;
+    const r = box(), dx = e.clientX - last[0], dy = e.clientY - last[1], now = performance.now();
+    view.x -= dx / r.width * view.w; view.y -= dy / r.height * view.h;
+    vel = [dx / Math.max(8, now - lastT), dy / Math.max(8, now - lastT)]; lastT = now;
     clamp(view); apply(); last = [e.clientX, e.clientY];
     if (!dragged) { dragged = true; svg.classList.add('dragging'); onHide?.(); }
   });
   const up = (e) => {
     ptrs.delete(e.pointerId); svg.classList.remove('dragging');
     if (ptrs.size === 1) last = [...ptrs.values()][0];
-    if (!dragged && e.type === 'pointerup') tap(document.elementFromPoint(e.clientX, e.clientY), ptr === 'mouse');
+    if (dragged && e.type === 'pointerup' && ptrs.size === 0 && !reduced && performance.now() - lastT < 80) glide();
+    if (!dragged && e.type === 'pointerup') {
+      const el = document.elementFromPoint(e.clientX, e.clientY), now = performance.now();
+      // a double tap or double click on empty map zooms in there
+      if (ptr !== 'mouse' && !target(el) && now - lastTap < 320) { zoomAnim(e.clientX, e.clientY, 1.8); lastTap = 0; return; }
+      lastTap = now; tap(el, ptr === 'mouse');
+    }
   };
+  function glide() {
+    let [vx, vy] = vel; const r = box();
+    const step = () => {
+      vx *= .92; vy *= .92;
+      view.x -= vx * 16 / r.width * view.w; view.y -= vy * 16 / r.height * view.h;
+      clamp(view); apply();
+      if (Math.hypot(vx, vy) > .02) anim = requestAnimationFrame(step);
+    };
+    cancelAnimationFrame(anim); anim = requestAnimationFrame(step);
+  }
+  svg.addEventListener('dblclick', (e) => { if (!target(e.target)) { e.preventDefault(); zoomAnim(e.clientX, e.clientY, 1.8); } });
   svg.addEventListener('pointerup', up);
   svg.addEventListener('pointercancel', up);
   addEventListener('resize', () => { clamp(view); apply(); });
@@ -169,10 +205,10 @@ export function drawMap(host, { done = [], onPick, onOpen, onMark, onHide, focus
     select(g);
     if (g.matches('.pin')) onPick(CITIES.find(x => x.id === g.dataset.city));
     else if (g.matches('.mark')) onMark(MARKS[+g.dataset.mark], 'mark');
-    else if (g.matches('.m-sea')) onMark(SEAS[+g.dataset.sea], 'sea');
+    else if (g.matches('.sea')) onMark(SEAS[+g.dataset.sea], 'sea');
   }
-  const target = (el) => el?.closest?.('.pin, .mark, .m-sea');
-  function hover(el) { const g = target(el); if (g && g !== sel) show(g); }
+  const target = (el) => el?.closest?.('.pin, .mark, .sea');
+  function hover(el) { const g = target(el); onHover?.(g); if (g && g !== sel) show(g); }
   // a mouse click on a city opens it; on touch, the first tap shows the card and the second opens
   function tap(el, mouse) {
     const g = target(el); if (!g) return;
@@ -182,10 +218,20 @@ export function drawMap(host, { done = [], onPick, onOpen, onMark, onHide, focus
   svg.addEventListener('focusin', (e) => show(target(e.target)));
   svg.addEventListener('keydown', (e) => { const g = target(e.target); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tap(g, true); } });
 
+  host.addEventListener('keydown', (e) => {
+    if (e.target !== host && !e.target.closest('.pin, .mark, .sea')) return;
+    const r = box(), step = .18;
+    const pan = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
+    if (pan) { e.preventDefault(); animateTo(clamp({ ...view, x: view.x + pan[0] * view.w, y: view.y + pan[1] * view.h }), 260); }
+    else if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomAnim(r.left + r.width / 2, r.top + r.height / 2, 1.5); }
+    else if (e.key === '-' || e.key === '_') { e.preventDefault(); zoomAnim(r.left + r.width / 2, r.top + r.height / 2, 1 / 1.5); }
+    else if (e.key === '0' || e.key === 'Home') { e.preventDefault(); animateTo(clamp(fitItaly())); }
+  });
   Object.assign(view, clamp(fitItaly())); apply();
+  if (intro && !reduced) requestAnimationFrame(() => svg.classList.add('go')); else svg.classList.add('go', 'still');
   return {
     home: () => animateTo(clamp(fitItaly())),
-    zoomBy: (f) => { const r = box(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, f); },
+    zoomBy: (f) => { const r = box(); zoomAnim(r.left + r.width / 2, r.top + r.height / 2, f); },
     focus: (id) => { const c = CITIES.find(x => x.id === id); if (!c) return; const [x, y] = P(c.lon, c.lat); const a = aspect(), w = 460; animateTo(clamp({ x: x - w / 2, y: y - w / a / 2, w, h: w / a })); show(svg.querySelector(`.pin[data-city="${id}"]`)); },
     refit: () => { Object.assign(view, clamp(fitItaly())); apply(); },
   };

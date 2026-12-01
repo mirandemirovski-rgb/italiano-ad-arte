@@ -11,7 +11,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=4">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
 </head>
 <body>
 <header class="top">
@@ -26,7 +26,8 @@
 </header>
 
 <main class="stage">
-  <div class="map-host" id="imap"></div>
+  <div class="map-host" id="imap" tabindex="0" aria-label="Mappa interattiva. Frecce per muoverti, più e meno per lo zoom, zero per tornare all’Italia."></div>
+  <div class="tip" aria-hidden="true" hidden></div>
 
   <section class="welcome" aria-labelledby="hero-t">
     <button class="x small" data-welcome-close aria-label="Chiudi e esplora la mappa">×</button>
@@ -142,6 +143,6 @@
 <div id="city" class="city-root" hidden></div>
 <div class="home-modal" hidden></div>
 
-<script type="module" src="assets/js/main.js?v=4"></script>
+<script type="module" src="assets/js/main.js?v=5"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 import { CITIES, ARTS, LEVELS } from './cities.js';
 import { AOSTA } from './lessons/aosta.js';
 import { aostaPhoto, stampSVG } from './art.js';
-import { drawMap } from './homemap.js';
+import { drawMap, LM } from './homemap.js';
 import { ARTWORKS, byCity } from './artworks.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -93,13 +93,27 @@ function showMark(m, kind) {
   mapCard.style.setProperty('--c', '#FFFDF8'); mapCard.style.setProperty('--o', '#141414');
   mapCard.innerHTML = kind === 'sea'
     ? `<p class="mc-top"><span>Il mare</span></p><p class="mc-city it sea">${esc(m[0])}</p><p class="mc-why">${esc(m[3])}</p>`
-    : `<p class="mc-top"><span>Curiosità</span></p><p class="mc-city it sea">${esc(m[4])}</p><p class="mc-why">${esc(m[5])}</p>`;
+    : `<p class="mc-top"><span>Curiosità</span></p><svg class="mc-draw" viewBox="-45 -62 90 66" aria-hidden="true">${LM[m[0]]}</svg><p class="mc-city it sea">${esc(m[4])}</p><p class="mc-why">${esc(m[5])}</p>`;
 }
 const pad = () => {
   if (innerWidth < 900) return { left: 0, right: 0, top: 70, bottom: welcome.hidden ? 150 : 260 };
   return { left: welcome.hidden ? 20 : welcome.getBoundingClientRect().right + 10, right: mapCard.getBoundingClientRect().width + 40, top: 80, bottom: 30 };
 };
-function drawMapNow() { map = drawMap($('#imap'), { done: session.seals, onPick: showCard, onMark: showMark, onOpen: (c) => { showCard(c); openFromMap(c); }, focusPad: pad }); }
+/* the little label that follows the pointer over cities and landmarks */
+const tip = $('.tip');
+let firstDraw = true;
+function onHover(g) {
+  if (!g) { tip.hidden = true; return; }
+  if (g.matches('.pin')) { const c = CITIES.find(x => x.id === g.dataset.city), a = ARTS[c.art]; tip.innerHTML = `<b>${esc(c.name)}</b> <span class="it" style="--c:${a.bg};--o:${a.fg}">${esc(a.it)}</span>${c.open ? '' : ' <i>biglietto</i>'}`; }
+  else if (g.matches('.mark')) tip.innerHTML = `<b>${esc(g.getAttribute('aria-label'))}</b>`;
+  else tip.innerHTML = `<b class="it">${esc(g.textContent.trim())}</b>`;
+  tip.hidden = false;
+}
+const onHoverMove = (e) => { if (!tip.hidden) tip.style.transform = `translate(${e.clientX + 16}px, ${e.clientY + 18}px)`; };
+function drawMapNow() {
+  map = drawMap($('#imap'), { done: session.seals, intro: firstDraw, onPick: showCard, onMark: showMark, onHover, onHoverMove, onHide: () => { tip.hidden = true; }, onOpen: (c) => { tip.hidden = true; showCard(c); openFromMap(c); }, focusPad: pad });
+  firstDraw = false;
+}
 drawMapNow(); showCard(CITIES[0], true);
 mapCard.addEventListener('click', (e) => { const b = e.target.closest('[data-mc]'); if (b) openFromMap(CITIES.find(x => x.id === b.dataset.mc)); });
 document.querySelectorAll('[data-welcome-close]').forEach(b => b.addEventListener('click', () => { welcome.hidden = true; map.home(); }));
@@ -122,7 +136,7 @@ function closePanel() {
 }
 document.querySelectorAll('[data-panel]').forEach(b => b.addEventListener('click', () => (openPanel?.id === b.dataset.panel ? closePanel() : showPanel(b.dataset.panel))));
 document.querySelectorAll('.panel').forEach(p => p.addEventListener('click', (e) => { if (e.target === p || e.target.closest('[data-close]')) closePanel(); }));
-$('[data-home]').addEventListener('click', (e) => { e.preventDefault(); closePanel(); map.home(); });
+$('[data-home]').addEventListener('click', (e) => { e.preventDefault(); closePanel(); welcome.hidden = false; requestAnimationFrame(() => map.home()); });
 
 /* ---------- passport and backpack ---------- */
 function drawPassport() {
