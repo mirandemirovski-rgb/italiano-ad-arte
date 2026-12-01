@@ -34,12 +34,12 @@ export const AOSTA = {
   /* ---------- I. Lo scatto ---------- */
   prologue: {
     story: [
-      'Elena is a photographer from Aosta. This morning she has just printed a new photo of her city, and she has written a few lines for you on the back.',
+      'Mimì is a photographer from Aosta. This morning she has just printed a new photo of her city, and she has written a few lines for you on the back.',
       'Her studio still works the old way: {la camera oscura|the darkroom}, red light, paper in the developer. The image appears slowly.',
     ],
     instruction: 'Move the slider to develop the photo.',
     page: [
-      { it: '{Ciao|Hi}! {Io sono Elena|I am Elena}.', en: 'Hi! I am Elena.' },
+      { it: '{Ciao|Hi}! {Io sono Mimì|I am Mimì}.', en: 'Hi! I am Mimì.' },
       { it: '{Sono una fotografa|I am a photographer} {e|and} {sono di Aosta|I am from Aosta}.', en: 'I am a photographer and I am from Aosta.' },
       { it: '{Questa è la mia città|This is my city}.', en: 'This is my city.' },
       { it: '{Aosta non è grande|Aosta is not big}, {ma è bellissima|but it is very beautiful}.', en: 'Aosta is not big, but it is very beautiful.' },
@@ -55,7 +55,7 @@ export const AOSTA = {
 
   /* ---------- II. La piazza ---------- */
   piazza: {
-    intro: 'Dawn in the square, under the Roman arch. Elena hands you her camera: look around and “shoot” what you see. Hover over or tap anything. Save the words you want to keep: they will be in your notebook at the end.',
+    intro: 'Dawn in the square, under the Roman arch. Mimì hands you her camera: look around and “shoot” what you see. Hover over or tap anything. Save the words you want to keep: they will be in your notebook at the end.',
     mission: ['gatto', 'fontana', 'arco'],
     spots: [
       { id: 'arco', it: 'l’arco', en: 'the arch', txt: 'L’Arco d’Augusto was built in 25 BC, when the Romans founded the city, in honour of the emperor Augustus. Aosta is called “la piccola Roma delle Alpi”, the little Rome of the Alps.' },
@@ -69,10 +69,10 @@ export const AOSTA = {
       { id: 'fontana', it: 'la fontana', en: 'the fountain', txt: 'In many Italian towns, public fountains give fresh drinking water, free for everyone.' },
       { id: 'chiesa', it: 'la chiesa', en: 'the church', txt: 'Near here stands the church of Sant’Orso. Every 30 and 31 January the Fiera di Sant’Orso fills Aosta with wooden crafts. It is more than a thousand years old.' },
       { id: 'cartello', it: 'il cartello', en: 'the sign', txt: 'In Valle d’Aosta French is an official language too. Many signs are in both languages: Panetteria and Boulangerie, Buongiorno and Bonjour.' },
-      { id: 'macchina', it: 'la macchina fotografica', en: 'the camera', txt: 'Elena’s camera. Italians also say la fotocamera. And a photo is la foto: it ends in -o, but it is feminine, because it is short for la fotografia.' },
+      { id: 'macchina', it: 'la macchina fotografica', en: 'the camera', txt: 'Mimì’s camera. Italians also say la fotocamera. And a photo is la foto: it ends in -o, but it is feminine, because it is short for la fotografia.' },
     ],
     inscription: ['sei', 'tredici', 'diciotto', 'tredici'],
-    inscriptionNote: 'Through the camera you spot four Roman numbers carved under the arch. Elena reads them aloud for you, in Italian words: sei, tredici, diciotto, tredici. You will learn to read them in “Alfabeto e numeri”.',
+    inscriptionNote: 'Through the camera you spot four Roman numbers carved under the arch. Mimì reads them aloud for you, in Italian words: sei, tredici, diciotto, tredici. You will learn to read them in “Alfabeto e numeri”.',
   },
 
   /* ---------- III. In panetteria ---------- */
@@ -205,7 +205,7 @@ export const AOSTA = {
         note: 'The h is silent, but it changes the meaning: {ho|I have} and {o|or}, {hai|you have} and {ai|to the}, {ha|he, she has} and {a|to, at}, {hanno|they have} and {anno|year}.' },
       { id: 'chiamarsi', t: 'Il verbo chiamarsi', en: 'to be called',
         table: [['io mi chiamo', 'my name is'], ['tu ti chiami', 'your name is'], ['lui / lei / Lei si chiama', 'his / her / your (formal) name is'], ['noi ci chiamiamo', 'our names are'], ['voi vi chiamate', 'your (plural) names are'], ['loro si chiamano', 'their names are']],
-        note: 'Literally “I call myself”: {Come ti chiami|What is your name}? {Mi chiamo Elena|My name is Elena}.' },
+        note: 'Literally “I call myself”: {Come ti chiami|What is your name}? {Mi chiamo Mimì|My name is Mimì}.' },
       { id: 'articoli', t: 'L’articolo determinativo', en: 'The definite article, singular',
         table: [['il', 'masculine, before a consonant: il pane, il gatto'], ['lo', 'masculine, before z, gn, ps or s + consonant: lo zaino, lo studente'], ['l’', 'masculine or feminine, before a vowel: l’arco, l’acqua'], ['la', 'feminine, before a consonant: la chiave, la fontana']],
         note: 'Nouns in -o are usually masculine, nouns in -a usually feminine. Nouns in -e can be both: {il pane|the bread}, {la chiave|the key}. Learn every word with its article.' },
@@ -222,7 +222,7 @@ export const AOSTA = {
       { type: 'choice', q: 'Rina ___ la fornaia.', options: ['è', 'e', 'ha'], a: 'è', why: '“è” with the accent is the verb: lei è.' },
       { type: 'choice', q: 'Come ___ chiami?', options: ['ti', 'mi', 'si'], a: 'ti', why: 'tu ti chiami' },
       { type: 'choice', q: 'Signora, come si ___?', options: ['chiama', 'chiami', 'chiamo'], a: 'chiama', why: 'Lei si chiama: the formal “you” takes the same form as lui and lei.' },
-      { type: 'choice', q: 'Elena ___ una macchina fotografica.', options: ['ha', 'a', 'ho'], a: 'ha', why: 'lei ha. “a” without h means “to, at”.' },
+      { type: 'choice', q: 'Mimì ___ una macchina fotografica.', options: ['ha', 'a', 'ho'], a: 'ha', why: 'lei ha. “a” without h means “to, at”.' },
       { type: 'choice', q: 'Io ___ una domanda.', options: ['ho', 'o', 'hai'], a: 'ho', why: 'io ho. “o” without h means “or”.' },
       { type: 'pick', q: 'Which article? ___ zaino', img: 'zaino', options: ['il', 'lo', 'la', 'l’'], a: 'lo', why: 'lo before z: lo zaino.' },
       { type: 'pick', q: 'Which article? ___ chiave', img: 'chiave', options: ['il', 'lo', 'la', 'l’'], a: 'la', why: 'chiave ends in -e but it is feminine: la chiave.' },
@@ -261,19 +261,19 @@ export const AOSTA = {
     numbersNote: 'From 11 to 16 the numbers end in -dici: undici, dodici, tredici, quattordici, quindici, sedici. From 17 to 19 they begin with dici-: diciassette, diciotto, diciannove.',
     listen: [[3, [3, 13, 20]], [7, [17, 7, 11]], [11, [1, 12, 11]], [13, [3, 16, 13]], [16, [6, 16, 12]], [19, [9, 10, 19]]],
     cipher: {
-      intro: 'Now you can read the inscription under the arch. Elena read it to you in Italian words: turn each word into a number.',
+      intro: 'Now you can read the inscription under the arch. Mimì read it to you in Italian words: turn each word into a number.',
       step2: 'Each number is a letter of the Italian alphabet: A = 1, B = 2, C = 3… Remember: the Italian alphabet has 21 letters, without J, K, W, X and Y.',
       answer: 'FOTO',
-      reveal: '{La foto|the photo}: the word of Aosta. It goes on the first stamp of your passport. Elena laughs: “{Naturalmente|Of course}! {Aosta è la città della foto|Aosta is the city of the photo}.”',
+      reveal: '{La foto|the photo}: the word of Aosta. It goes on the first stamp of your passport. Mimì laughs: “{Naturalmente|Of course}! {Aosta è la città della foto|Aosta is the city of the photo}.”',
     },
   },
 
   /* ---------- VII. La prova del custode ---------- */
   prova: {
-    intro: 'Evening falls on Aosta, and the train for Torino leaves soon. Elena has one last request: “{Rispondi alle mie domande|Answer my questions} {e il timbro di Aosta è tuo|and the stamp of Aosta is yours}.” {Il timbro|the stamp} goes in your passport.',
+    intro: 'Evening falls on Aosta, and the train for Torino leaves soon. Mimì has one last request: “{Rispondi alle mie domande|Answer my questions} {e il timbro di Aosta è tuo|and the stamp of Aosta is yours}.” {Il timbro|the stamp} goes in your passport.',
     pass: 12,
     items: [
-      { type: 'listen', say: 'Buonasera', q: 'Listen. What does Elena say?', options: ['Buonasera', 'Buongiorno', 'Buonanotte'], a: 'Buonasera' },
+      { type: 'listen', say: 'Buonasera', q: 'Listen. What does Mimì say?', options: ['Buonasera', 'Buongiorno', 'Buonanotte'], a: 'Buonasera' },
       { type: 'pick', img: 'chiave', q: 'What is it?', options: ['il chiave', 'la chiave', 'lo chiave'], a: 'la chiave', why: 'chiave is feminine: la chiave.' },
       { type: 'choice', q: 'It is nine in the morning. You walk into a shop. You say:', options: ['Buonanotte!', 'Buongiorno!', 'Arrivederci!'], a: 'Buongiorno!' },
       { type: 'choice', q: 'You meet an elderly gentleman and ask his name:', options: ['Come ti chiami?', 'Come si chiama?', 'Come mi chiamo?'], a: 'Come si chiama?', why: 'With a stranger you use Lei: come si chiama?' },

@@ -11,7 +11,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=1">
+<link rel="stylesheet" href="assets/css/style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#citta">Vai alle città</a>
@@ -19,6 +19,7 @@
 <header class="top">
   <a class="wordmark" href="#" aria-label="Italiano ad arte, home">Italiano <span>ad arte</span></a>
   <nav class="top-nav" aria-label="Sezioni">
+    <a href="#mappa">La mappa</a>
     <a href="#citta">Le città</a>
     <a href="#stanze">Come funziona</a>
     <a href="#passaporto">Passaporto <b class="pass-count">0/50</b></a>
@@ -39,14 +40,33 @@
       </div>
       <p class="hero-small">No sign-up, nothing to install. Works on your phone.</p>
     </div>
-    <figure class="hero-poster" data-open="aosta" tabindex="0" role="button" aria-label="Entra nella scena di Aosta">
-      <div class="poster-img"></div>
-      <figcaption><span class="cap-n">Scena I</span><span class="cap-city">Aosta</span><span class="cap-art it">la fotografia</span></figcaption>
+    <figure class="collage" aria-label="Collage: Leonardo’s Gioconda, Michelangelo’s Creation of Adam and Botticelli’s Venus">
+      <img class="cl-mona" src="assets/img/monalisa-crop.jpg" alt="" width="1100" height="1318">
+      <div class="cl-strip"><img src="assets/img/adam-hands.jpg" alt="" width="920" height="470"></div>
+      <div class="cl-venus"><img src="assets/img/venus-face.jpg" alt="" width="340" height="340"></div>
+      <button class="cl-ticket" data-open="aosta"><span>Scena I</span><b>Aosta</b><span class="it">gratis</span></button>
+      <figcaption>Leonardo, Michelangelo, Botticelli: <span class="it">l’italiano è arte</span></figcaption>
     </figure>
   </section>
 
   <section class="band" aria-label="Le arti del corso">
     <ul class="arts-strip"></ul>
+  </section>
+
+  <section class="gallery-block" aria-labelledby="gal-t">
+    <div class="gal-head"><h2 id="gal-t">Dentro <span class="it">l’arte</span></h2><p>The masterpieces you will meet on the way. Hover to see them in colour.</p></div>
+    <ul class="gallery" id="gallery"></ul>
+  </section>
+
+  <section id="mappa" class="block" aria-labelledby="mappa-t">
+    <div class="block-head">
+      <h2 id="mappa-t">L’Italia, <span class="it">città per città</span></h2>
+      <p>Fifty stops from the Alps to Sardinia. Every pin is a city and its art form. Hover or tap a city to see it; Aosta is where the course begins.</p>
+    </div>
+    <div class="map-grid">
+      <div class="map-wrap" id="imap"></div>
+      <aside class="map-card" aria-live="polite"></aside>
+    </div>
   </section>
 
   <section id="citta" class="block" aria-labelledby="citta-t">
@@ -111,11 +131,13 @@
 <footer class="foot">
   <p class="foot-mark">Italiano <span>ad arte</span></p>
   <p class="credit">Concept and Web Design by Miran Demirovski</p>
+  <details class="credits"><summary>Crediti delle immagini · image credits</summary><ul id="credits"></ul>
+  <p>Images from Wikimedia Commons. Paintings are in the public domain; on this site they are cropped and shown in black and white or in colour. All illustrations are original.</p></details>
 </footer>
 
 <div id="city" class="city-root" hidden></div>
 <div class="home-modal" hidden></div>
 
-<script type="module" src="assets/js/main.js?v=1"></script>
+<script type="module" src="assets/js/main.js?v=2"></script>
 </body>
 </html>

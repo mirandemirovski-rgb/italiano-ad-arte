@@ -105,7 +105,7 @@ export function piazzaScene() {
 </svg>`;
 }
 
-/* ---------- Elena's photo of Aosta (room I and the home page) ---------- */
+/* ---------- Mimì's photo of Aosta (room I and the home page) ---------- */
 export function aostaPhoto(label = 'Aosta: l’arco, la piazza e le montagne') {
   return `<svg class="photo" viewBox="0 0 800 560" role="img" aria-label="${label}">
   <rect width="800" height="560" fill="${C.cobalt}"/>

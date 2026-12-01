@@ -142,7 +142,7 @@ export async function makeNotebook(L, S) {
     font('Garamond', 'italic', 11, SOFT); doc.text(en, M + 6, y); y += lh(11) + 2.4;
   });
   y += 4;
-  h2('Lo scatto', 'a photo from Elena');
+  h2('Lo scatto', 'a photo from Mimì');
   L.prologue.page.forEach(l => { need(12); font('Fell', 'italic', 13); doc.text(plain(l.it), M + 4, y); y += lh(13); font('Garamond', 'normal', 10.5, SOFT); doc.text(l.en, M + 4, y); y += lh(10.5) + 1.6; });
   y += 3;
   box('La parola dell’arco', S.cipher

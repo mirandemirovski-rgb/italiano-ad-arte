@@ -4,6 +4,8 @@
 import { CITIES, ARTS, LEVELS } from './cities.js';
 import { AOSTA } from './lessons/aosta.js';
 import { aostaPhoto, stampSVG } from './art.js';
+import { drawMap } from './homemap.js';
+import { ARTWORKS, byCity } from './artworks.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -25,10 +27,10 @@ addEventListener('pagehide', save);
 document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
 
 /* ---------- hero ---------- */
-$('.poster-img').innerHTML = aostaPhoto().replace('<svg class="photo"', '<svg class="photo" preserveAspectRatio="xMidYMid slice"');
 const ROT = ['fotografia', 'cinema', 'pittura', 'opera', 'design', 'musica', 'poesia', 'mosaico'];
 const rot = $('.rot'), word = $('.rot-word');
-function setArt(k) { const a = ARTS[k]; rot.style.setProperty('--c', a.bg); rot.style.setProperty('--o', a.fg); word.textContent = a.it; }
+const hero = $('.hero');
+function setArt(k) { const a = ARTS[k]; hero.style.setProperty('--c', a.bg); hero.style.setProperty('--o', a.fg); word.textContent = a.it; }
 setArt(ROT[0]);
 if (!reduced) {
   let i = 0;
@@ -68,6 +70,27 @@ $('#wall').addEventListener('click', (e) => {
   if (c.open) enterCity(c.id); else ticketDialog(c);
 });
 
+/* ---------- the gallery of masterpieces ---------- */
+$('#gallery').innerHTML = ARTWORKS.map(w => { const a = ARTS[w.art]; return `<li style="--c:${a.bg};--o:${a.fg}"><figure><div class="g-img"><img src="assets/img/${w.id}.jpg" alt="${esc(w.it)}, ${esc(w.who)}" loading="lazy"></div>
+  <figcaption><span class="g-t it">${esc(w.it)}</span><span class="g-w">${esc(w.who)}</span><span class="g-p">${esc(w.where)}</span></figcaption></figure></li>`; }).join('');
+$('#credits').innerHTML = ARTWORKS.map(w => `<li><span class="it">${esc(w.it)}</span>, ${esc(w.who)}. ${esc(w.lic)}. <a href="${w.page}" target="_blank" rel="noopener">Source</a></li>`).join('');
+
+/* ---------- the illustrated map ---------- */
+const mapCard = $('.map-card');
+function showCard(c) {
+  const a = ARTS[c.art], done = session.seals.includes(c.id);
+  mapCard.style.setProperty('--c', a.bg); mapCard.style.setProperty('--o', a.fg);
+  mapCard.innerHTML = `<p class="mc-top"><span>Scena ${c.roman}</span><span>Livello ${c.level}${c.test ? ` · prova ${esc(c.test)}` : ''}</span></p>
+    ${c.id === 'aosta' ? `<div class="mc-img">${aostaPhoto().replace('<svg class="photo"', '<svg class="photo" preserveAspectRatio="xMidYMid slice"')}</div>` : byCity[c.id] ? `<figure class="mc-img"><img src="assets/img/${byCity[c.id].id}.jpg" alt="${esc(byCity[c.id].it)}, ${esc(byCity[c.id].who)}" loading="lazy"><figcaption><span class="it">${esc(byCity[c.id].it)}</span> · ${esc(byCity[c.id].who)}</figcaption></figure>` : ''}
+    <p class="mc-city">${esc(c.name)}</p><p class="mc-art it">${esc(a.it)}</p><p class="mc-why">${esc(c.why)}</p>
+    <button class="btn ${c.open ? 'primary' : ''}" data-mc="${c.id}">${c.open ? (done ? 'Rientra' : 'Entra ad ' + esc(c.name)) : 'Biglietto richiesto'}</button>`;
+}
+function openFromMap(c) { if (c.open) enterCity(c.id); else ticketDialog(c); }
+let map = null;
+function drawMapNow() { map = drawMap($('#imap'), { done: session.seals, onPick: showCard, onOpen: (c) => { showCard(c); openFromMap(c); } }); }
+drawMapNow(); showCard(CITIES[0]);
+mapCard.addEventListener('click', (e) => { const b = e.target.closest('[data-mc]'); if (b) openFromMap(CITIES.find(x => x.id === b.dataset.mc)); });
+
 /* ---------- passport and backpack ---------- */
 function drawPassport() {
   document.querySelectorAll('.pass-count').forEach(el => { el.textContent = `${session.seals.length}/50`; });
@@ -98,7 +121,7 @@ async function enterCity(id) {
       onClose: leaveCity,
       onZaino: () => { save(); drawPassport(); },
       onProfile: () => { save(); drawPassport(); },
-      onSeal: () => { if (!session.seals.includes(id)) session.seals.push(id); save(); drawPassport(); drawWall(); },
+      onSeal: () => { if (!session.seals.includes(id)) session.seals.push(id); save(); drawPassport(); drawWall(); drawMapNow(); },
     });
     cityId = id;
   }

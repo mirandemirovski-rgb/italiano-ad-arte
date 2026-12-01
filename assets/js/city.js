@@ -23,7 +23,7 @@ export function createCity(root, L, ctx) {
   let audioOn = true;
 
   const fillIn = (t) => t
-    .replace(/\{NOME\}/g, S.name || 'Elena')
+    .replace(/\{NOME\}/g, S.name || 'Mimì')
     .replace(/\{CITTA\}/g, S.city || 'lontano')
     .replace(/\{BENV\}/g, S.gender === 'f' ? 'Benvenuta' : 'Benvenuto')
     .replace(/\{NAZ_IT\}/g, S.nation ? ` Sono ${S.gender === 'f' ? S.nation[2] : S.nation[1]}.` : '')
@@ -98,7 +98,7 @@ export function createCity(root, L, ctx) {
   /* ================= I. Lo scatto ================= */
   function scatto() {
     const P = L.prologue;
-    h(`<section class="r-head"><h3>Lo scatto</h3><p class="lede">A photo from Elena</p></section>`);
+    h(`<section class="r-head"><h3>Lo scatto</h3><p class="lede">A photo from Mimì</p></section>`);
     h(`<div class="prose">${P.story.map(p => `<p>${md(p)}</p>`).join('')}</div>`);
     const box = h(`<div class="develop">
       <figure class="print">${aostaPhoto()}<figcaption class="back">${P.page.map(l => `<p>${md(l.it)}</p>`).join('')}</figcaption></figure>
@@ -109,7 +109,7 @@ export function createCity(root, L, ctx) {
     const after = h(`<div class="after" hidden>
       <div class="translation">${P.page.map(l => `<p><span class="it">${md(l.it)}</span>${sayBtn(l.it)}<span class="en">${esc(l.en)}</span></p>`).join('')}</div>
       <div class="notes">${P.notes.map(note).join('')}</div>
-      <p class="next-hint">Elena is waiting for you in <button class="link" data-room="1">La piazza</button>.</p>
+      <p class="next-hint">Mimì is waiting for you in <button class="link" data-room="1">La piazza</button>.</p>
     </div>`);
     const set = (v) => {
       box.style.setProperty('--dev', v / 100);
@@ -338,7 +338,7 @@ export function createCity(root, L, ctx) {
     h(`<div class="abc">${P.letters.map(([l, n, c]) => `<button class="letter" data-act="say" data-say="${esc(n)}"><b>${l}</b><span>${esc(n)}</span><i>${esc(c)}</i></button>`).join('')}</div>`);
     h(`<p class="prose small">Letters in foreign words:</p><div class="abc foreign">${P.foreign.map(([l, n, c]) => `<button class="letter" data-act="say" data-say="${esc(n)}"><b>${l}</b><span>${esc(n)}</span><i>${esc(c)}</i></button>`).join('')}</div>`);
     h(`<aside class="note"><p class="note-t">Come si scrive?</p><p>${esc(P.spellingNote)}</p></aside>`);
-    const sp = h(`<section class="speller"><h4>Il tuo nome, al telefono</h4><label><span class="lab">Write a name</span><input maxlength="24" value="${esc(S.name || 'Elena')}"></label><p class="spelled"></p><button class="btn small" data-spell>Ascolta</button></section>`);
+    const sp = h(`<section class="speller"><h4>Il tuo nome, al telefono</h4><label><span class="lab">Write a name</span><input maxlength="24" value="${esc(S.name || 'Mimì')}"></label><p class="spelled"></p><button class="btn small" data-spell>Ascolta</button></section>`);
     const map = Object.fromEntries([...P.letters, ...P.foreign].map(([l, n, c]) => [l, [n, c]]));
     const spell = (word) => [...word.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase()].filter(ch => map[ch]).map(ch => `${ch} come ${map[ch][1]}`);
     const upd = () => { sp.querySelector('.spelled').textContent = spell(sp.querySelector('input').value).join(', ') || '…'; };
@@ -408,7 +408,7 @@ export function createCity(root, L, ctx) {
     S.test = S.test?.passed && S.test.score >= r.score ? S.test : { score: r.score, total: r.total, passed };
     ctx.save?.();
     host.innerHTML = `<div class="results ${passed ? 'pass' : 'fail'}"><p class="score">${r.score} / ${r.total}</p>
-      <p class="prose">${passed ? `Ottimo! Elena smiles: “${S.gender === 'f' ? 'Brava' : 'Bravo'}!”` : `You need ${P.pass} correct answers. Look at the corrections and try again: the questions will be shuffled.`}</p>
+      <p class="prose">${passed ? `Ottimo! Mimì smiles: “${S.gender === 'f' ? 'Brava' : 'Bravo'}!”` : `You need ${P.pass} correct answers. Look at the corrections and try again: the questions will be shuffled.`}</p>
       ${r.wrong.length ? `<h4>Le correzioni</h4><ul class="fixes">${r.wrong.map(w => `<li><p class="q">${esc(w.q)}</p><p><span class="no">${esc(w.given || '(no answer)')}</span> <span class="yes">${esc(w.a)}</span></p>${w.why ? `<p class="small muted">${esc(w.why)}</p>` : ''}</li>`).join('')}</ul>` : ''}
       ${passed ? '<button class="btn wax" data-seal>Ricevi il timbro</button>' : '<button class="btn" data-retry>Riprova</button>'}</div>`;
     host.querySelector('[data-retry]')?.addEventListener('click', () => go(current));
@@ -417,7 +417,7 @@ export function createCity(root, L, ctx) {
   function sealed() {
     const box = h(`<section class="sealed"><div class="seal-stage">${stampSVG(L)}</div>
       <h4>Il timbro di ${esc(L.name)} è tuo.</h4>
-      <p class="prose">${esc(S.name || 'Elena')}, you passed the test with ${S.test.score} out of ${S.test.total}.${S.cipher ? ' The word of Aosta, <b>FOTO</b>, is printed on your stamp.' : ' The inscription under the arch still waits for you in “Alfabeto e numeri”.'}</p>
+      <p class="prose">${esc(S.name || 'Mimì')}, you passed the test with ${S.test.score} out of ${S.test.total}.${S.cipher ? ' The word of Aosta, <b>FOTO</b>, is printed on your stamp.' : ' The inscription under the arch still waits for you in “Alfabeto e numeri”.'}</p>
       <p class="prose small">Your notebook holds everything you learned in Aosta: words, expressions, grammar, your conversations and the curiosities you saved. It is yours to keep.</p>
       <div class="sealed-actions"><button class="btn wax" data-pdf>Scarica il quaderno (PDF)</button><button class="btn" data-onward>Prossima scena</button></div>
       <p class="small redo"><button class="link" data-redo>Rifai la lezione dall’inizio</button> &nbsp;·&nbsp; <button class="link" data-retake>Rifai la prova</button></p>
