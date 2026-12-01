@@ -43,6 +43,7 @@ export function createCity(root, L, ctx) {
         <button class="pill" data-act="audio" aria-pressed="true" title="Voice">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10Z"/><path class="wave1" d="M16 9a4 4 0 0 1 0 6"/></svg><span>Voce</span>
         </button>
+        <button class="pill sapevi-btn" data-act="sapevi" title="Lo sapevi? Art and curiosities"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.6L20 9.3l-4.4 3.8L17 19l-5-3.1L7 19l1.4-5.9L4 9.3l5.8-.7Z"/></svg><span>Lo sapevi?</span></button>
         <button class="pill" data-act="close">Chiudi</button>
       </div>
     </header>
@@ -84,6 +85,7 @@ export function createCity(root, L, ctx) {
     if (!b) { const rb = e.target.closest('button[data-room]'); if (rb) go(+rb.dataset.room); return; }
     const a = b.dataset.act;
     if (a === 'close') ctx.onClose();
+    if (a === 'sapevi') openSapevi();
     if (a === 'prev') go(current - 1);
     if (a === 'next') go(current + 1);
     if (a === 'audio') { audioOn = !audioOn; b.setAttribute('aria-pressed', audioOn); b.classList.toggle('off', !audioOn); if (!audioOn) try { speechSynthesis.cancel(); } catch { /* */ } }
@@ -93,6 +95,42 @@ export function createCity(root, L, ctx) {
     if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('w')) { e.preventDefault(); if (audioOn) speak(e.target.dataset.say); }
   });
   const say = (t) => { if (audioOn) speak(plain(t)); };
+
+  // Lo sapevi? — the city's art moment and its curiosities
+  let sapFx = null;
+  async function openSapevi() {
+    const { STORIES } = await import('./artists.js');
+    const { artMoment, FX_OF } = await import('./artfx.js');
+    const st = STORIES[L.id]; if (!st) return;
+    const KIND = { persona: 'Persone', musica: 'Musica', cinema: 'Cinema', storia: 'Storia', arte: 'Arte' };
+    const fx = FX_OF(st.art.touch);
+    const box = document.createElement('div');
+    box.className = 'sapevi'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Lo sapevi?');
+    box.innerHTML = `<div class="sap-sheet">
+      <button class="pill sap-x" data-sap-close aria-label="Chiudi">×</button>
+      <p class="sap-eyebrow">Lo sapevi?</p>
+      <figure class="sap-art"><canvas tabindex="0" aria-label="${esc(st.art.who)}: an art moment with the photo of ${esc(L.name)}. ${esc(FX_HINT[fx].en)}"></canvas>
+        <figcaption><span class="sap-hint">${esc(FX_HINT[fx].it)}</span> <span class="en">${esc(FX_HINT[fx].en)}</span></figcaption></figure>
+      <div class="sap-text">
+        <h3 class="sap-who">${esc(st.art.who)}</h3>
+        <p class="it sap-it">${esc(st.art.it)}</p><p class="en">${esc(st.art.en)}</p>
+        <ul class="sap-facts">${st.facts.map(f => `<li><span class="sap-k">${KIND[f[0]]}</span><p class="it">${esc(f[1])}</p><p class="en">${esc(f[2])}</p></li>`).join('')}</ul>
+      </div></div>`;
+    root.appendChild(box);
+    requestAnimationFrame(() => box.classList.add('on'));
+    const close = () => { sapFx?.destroy(); sapFx = null; box.classList.remove('on'); setTimeout(() => box.remove(), 300); root.querySelector('[data-act="sapevi"]')?.focus(); };
+    box.addEventListener('click', (e) => { if (e.target === box || e.target.closest('[data-sap-close]')) close(); });
+    box.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
+    box.querySelector('[data-sap-close]').focus();
+    sapFx = await artMoment(box.querySelector('canvas'), fx, `assets/photos/${L.id}.jpg`);
+  }
+  const FX_HINT = {
+    glass: { it: 'Muovi la luce sulla lastra. Tocca per sviluppare.', en: 'Move the light over the glass plate. Tap to develop it.' },
+    pop: { it: 'Tocca un quadro per cambiare i colori.', en: 'Tap a panel to change its inks.' },
+    cubist: { it: 'Muovi la mano: la città si apre in piani.', en: 'Move your hand: the city opens into planes.' },
+    swirl: { it: 'Muovi il cielo. Tieni premuto: urla di più.', en: 'Move the sky. Hold down: it screams louder.' },
+    gold: { it: 'Passa il dito: arriva l’oro.', en: 'Run your finger over it: the gold arrives.' },
+  };
   const sayBtn = (t, label = 'Ascolta') => `<button class="say" data-act="say" data-say="${esc(plain(t))}" aria-label="${label}: ${esc(plain(t))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10Z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></button>`;
   const h = (html) => { room.insertAdjacentHTML('beforeend', html); return room.lastElementChild; };
   const note = (n) => `<aside class="note"><p class="note-t">${esc(n.t)}</p><p>${md(n.txt)}</p></aside>`;
